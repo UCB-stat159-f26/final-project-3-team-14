@@ -68,8 +68,7 @@ final-project-3-team-14/
 ├── notebooks/                # Numbered data, analysis, and narrative notebooks
 ├── scripts/                  # Reusable Python code
 ├── tests/                    # Tests for reusable Python code
-├── outputs/                  # Generated figures and tables
-└── references/               # Submitted research questions
+└── outputs/                  # Generated figures and tables
 ```
 
 ## Reproducibility
