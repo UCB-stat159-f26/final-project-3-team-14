@@ -1,0 +1,19 @@
+name: stat259-final-project-3
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - ipykernel
+  - pandas
+  - matplotlib
+  - seaborn
+  - scipy
+  - statsmodels
+  - geopandas
+  - requests
+  - pytest
+  - make
+  - quarto
