@@ -2,6 +2,8 @@
 
 *Patterns and Relationships in Calls for Service, Police Stops, and Traffic Collisions*
 
+[![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml)
+
 **Authors:** Yushi Han, Chengjing Yang, Zhecen Zhou, and Joshua Ren<br>
 **Affiliation:** University of California, Berkeley<br>
 **Project Start Date:** November 17, 2026
