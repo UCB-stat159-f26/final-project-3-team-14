@@ -50,3 +50,34 @@ def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
     )
 
     return data
+
+def summarize_collision_locations(df):
+    """Summarize collision frequency and injury proportions by location.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Prepared collision data with injury indicators.
+
+    Returns
+    -------
+    pd.DataFrame
+        Collision counts, injury proportions, and mean coordinates
+        for each accident location.
+    """
+    summary = df.groupby("Accident Location").agg(
+        total_collisions=("injury_flag", "size"),
+        known_severity=("injury_flag", "count"),
+        injury_collisions=("injury_flag", "sum"),
+        x=("x", "mean"),
+        y=("y", "mean"),
+    )
+
+    summary["injury_proportion"] = (
+        summary["injury_collisions"]
+        / summary["known_severity"].replace(0, pd.NA)
+    )
+
+    return summary.sort_values(
+        "total_collisions", ascending=False
+    ).reset_index()
