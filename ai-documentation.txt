@@ -1,0 +1,34 @@
+AI Documentation
+
+Conversation 1
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+I am writing a small function to download each BPD CSV file. I want it to skip
+the download when the local file already exists and give a useful error when a
+request fails. What is a simple way to structure this?
+
+AI response:
+Yes. One function is enough here; there is no need to split the download logic
+into separate helpers. The skip and error-handling parts can be as simple as:
+
+```python
+if os.path.exists(filename):
+    print(f"Skipped existing {filename}")
+    return filename
+
+try:
+    response = requests.get(url, timeout=30)
+except requests.RequestException:
+    raise ValueError(f"Could not retrieve data from {url}.")
+
+if response.status_code != 200:
+    raise ValueError(f"Could not retrieve data from {url}.")
+```
+
+After these checks, write `response.content` to `filename` and return the path.
+Call the same function once for each dataset in the notebook, passing only the
+URL and destination filename.
