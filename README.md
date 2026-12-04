@@ -19,7 +19,7 @@ The analysis covers temporal variation, spatial distributions, and incident char
 The analysis uses the following public datasets from the Berkeley Police
 Department [Transparency Hub Data Portal](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search):
 
-- [Calls for Service (2019 to Current)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats)
+- [Calls for Service (2021 to Current)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats)
 - [Berkeley PD Stop Data (2024 to Current)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data)
 - [Collision Data (2011 to Current)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety)
 
