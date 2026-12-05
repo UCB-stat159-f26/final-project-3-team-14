@@ -10,10 +10,9 @@ NOTEBOOKS = \
 	notebooks/04_stop-arrests-and-citations.ipynb \
 	notebooks/05_collision-hotspots-and-injury.ipynb \
 	notebooks/06_collision-injury-severity.ipynb \
-	notebooks/07_stops-and-collision-frequency.ipynb \
-	notebooks/08_stops-and-calls-temporal-association.ipynb \
-	notebooks/09_main-narrative.ipynb \
-	notebooks/10_contributions-and-reflections.ipynb
+	notebooks/07_cross-dataset-spatial-comparison.ipynb \
+	notebooks/08_main-narrative.ipynb \
+	notebooks/09_contributions-and-reflections.ipynb
 
 all:
 	jupyter nbconvert --to notebook --execute --inplace $(NOTEBOOKS)

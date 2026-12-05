@@ -29,25 +29,22 @@ same fixed data snapshots to support reproducibility.
 
 ## Research Questions
 
-The analysis addresses eight questions about calls for service, police stops,
+The analysis addresses seven questions about calls for service, police stops,
 traffic collisions, and the relationships among these datasets:
 
-1. Are periods with the highest volume of calls for service also associated
-   with the highest proportion of high-priority incidents?
+1. Do periods with more calls for service also have higher proportions of
+   high-priority incidents?
 2. How do call outcomes vary across incident types and priority levels?
-3. How does discretionary police stop activity vary across different hours and
-   days of the week?
-4. Do periods with more police stops also have higher proportions of arrests
-   and citations?
+3. How does discretionary police stop activity vary by hour of day and day of
+   week?
+4. Do periods with more discretionary police stops also have higher arrest and
+   citation rates?
 5. Do traffic collision hotspots coincide with locations that have the highest
    proportions of injury-producing collisions?
-6. How are time of day, road user type, and collision characteristics
-   associated with injury severity in reported traffic collisions?
-7. Are discretionary traffic stops more closely aligned with overall collision
-   frequency or injury-producing collision frequency?
-8. How is discretionary police stop activity associated with high-priority and
-   lower-priority public-initiated calls for service after accounting for
-   recurring temporal patterns?
+6. Do periods with more traffic collisions also have higher injury proportions?
+7. How do the spatial distributions of discretionary police stops,
+   public-initiated calls for service, and traffic collisions compare across
+   Berkeley?
 
 
 ## Repository Structure
@@ -102,7 +99,7 @@ python -m pytest
 
 Team members work on separate branches and merge their changes into
 `main` through pull requests. Individual contributions and reflections
-are documented in the [Contributions and Reflections notebook](notebooks/10_contributions-and-reflections.ipynb).
+are documented in the [Contributions and Reflections notebook](notebooks/09_contributions-and-reflections.ipynb).
 
 ## Licensing
 
