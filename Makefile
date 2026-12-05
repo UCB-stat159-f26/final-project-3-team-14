@@ -9,7 +9,7 @@ NOTEBOOKS = \
 	notebooks/03_stop-activity-by-time.ipynb \
 	notebooks/04_stop-arrests-and-citations.ipynb \
 	notebooks/05_collision-hotspots-and-injury.ipynb \
-	notebooks/06_collision-injury-severity.ipynb \
+	notebooks/06_collision-temporal-patterns.ipynb \
 	notebooks/07_stops-and-collision-frequency.ipynb \
 	notebooks/08_stops-and-calls-temporal-association.ipynb \
 	notebooks/09_main-narrative.ipynb \
