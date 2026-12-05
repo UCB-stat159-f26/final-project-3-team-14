@@ -92,13 +92,13 @@ def test_summarize_collision_locations_counts():
 
     assert len(result) == 2
     assert result.loc["A", "total_collisions"] == 3
-    assert result.loc["A", "known_severity"] == 3
+    assert result.loc["A", "known_injury_status"] == 3
     assert result.loc["A", "injury_collisions"] == 2
     assert result.loc["A", "injury_proportion"] == 2 / 3
     assert result.loc["B", "injury_proportion"] == 0
 
 
-def test_summarize_collision_locations_missing_severity():
+def test_summarize_collision_locations_missing_injury_status():
     df = pd.DataFrame({
         "Accident Location": ["A", "A", "B"],
         "injury_flag": pd.array([1, pd.NA, pd.NA], dtype="Int64"),
@@ -109,13 +109,13 @@ def test_summarize_collision_locations_missing_severity():
     result = summarize_collision_locations(df)
     result = result.set_index("Accident Location")
 
-    # Unknown severity contributes to the total count but not the proportion.
+    # Unknown injury status contributes to the total count but not the proportion.
     assert result.loc["A", "total_collisions"] == 2
-    assert result.loc["A", "known_severity"] == 1
+    assert result.loc["A", "known_injury_status"] == 1
     assert result.loc["A", "injury_proportion"] == 1
 
-    # The proportion is undefined when all severity values are missing.
-    assert result.loc["B", "known_severity"] == 0
+    # The proportion is undefined when all injury status values are missing.
+    assert result.loc["B", "known_injury_status"] == 0
     assert pd.isna(result.loc["B", "injury_proportion"])
 
 

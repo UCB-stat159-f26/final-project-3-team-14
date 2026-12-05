@@ -76,16 +76,16 @@ def summarize_collision_locations(df):
     # Aggregate collision records by their reported location.
     summary = df.groupby("Accident Location").agg(
         total_collisions=("injury_flag", "size"),
-        known_severity=("injury_flag", "count"),
+        known_injury_status=("injury_flag", "count"),
         injury_collisions=("injury_flag", "sum"),
         x=("x", "mean"),
         y=("y", "mean"),
     )
 
-    # Exclude unknown injury severity from the denominator.
+    # Exclude unknown injury status from the denominator.
     summary["injury_proportion"] = (
         summary["injury_collisions"]
-        / summary["known_severity"].replace(0, pd.NA)
+        / summary["known_injury_status"].replace(0, pd.NA)
     )
 
     return summary.sort_values(
