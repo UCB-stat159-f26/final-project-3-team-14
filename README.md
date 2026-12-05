@@ -39,10 +39,8 @@ traffic collisions, and the relationships among these datasets:
    days of the week?
 4. Do periods with more police stops also have higher proportions of arrests
    and citations?
-5. Do traffic collision hotspots coincide with locations that have the highest
-   proportions of injury-producing collisions?
-6. How are time of day, road user type, and collision characteristics
-   associated with injury severity in reported traffic collisions?
+5. Do collision hotspots also have the highest injury proportions?
+6. Do periods with more traffic collisions also have higher injury proportions?
 7. Are discretionary traffic stops more closely aligned with overall collision
    frequency or injury-producing collision frequency?
 8. How is discretionary police stop activity associated with high-priority and
