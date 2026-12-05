@@ -5,6 +5,7 @@ import pandas as pd
 from scripts.collision_analysis import (
     prepare_collision_data,
     summarize_collision_locations,
+    summarize_collision_temporal,
 )
 
 
@@ -131,3 +132,60 @@ def test_summarize_collision_locations_coordinates():
 
     assert result["x"].iloc[0] == 15
     assert result["y"].iloc[0] == 35
+
+# Tests for temporal summaries
+
+def test_summarize_collision_temporal_hourly():
+    df = pd.DataFrame({
+        "hour": [8, 8, 8, 17, 17],
+        "injury_flag": pd.array(
+            [1, 0, 1, 0, 1], dtype="Int64"
+        ),
+    })
+
+    result = summarize_collision_temporal(df, "hour")
+    result = result.set_index("hour")
+
+    assert len(result) == 2
+    assert result.loc[8, "total_collisions"] == 3
+    assert result.loc[8, "injury_collisions"] == 2
+    assert result.loc[8, "injury_proportion"] == 2 / 3
+    assert result.loc[17, "injury_proportion"] == 0.5
+
+def test_summarize_collision_temporal_multiple_groups():
+    df = pd.DataFrame({
+        "day_of_week": [
+            "Monday", "Monday", "Tuesday", "Tuesday"
+        ],
+        "hour": [8, 8, 8, 17],
+        "injury_flag": [1, 0, 1, 0],
+    })
+
+    result = summarize_collision_temporal(
+        df, ["day_of_week", "hour"]
+    )
+
+    result = result.set_index(["day_of_week", "hour"])
+
+    assert len(result) == 3
+    assert result.loc[("Monday", 8), "total_collisions"] == 2
+    assert result.loc[("Monday", 8), "injury_proportion"] == 0.5
+    assert result.loc[("Tuesday", 8), "injury_proportion"] == 1
+
+def test_summarize_collision_temporal_missing_injury_status():
+    df = pd.DataFrame({
+        "hour": [8, 8, 17],
+        "injury_flag": pd.array(
+            [1, pd.NA, pd.NA], dtype="Int64"
+        ),
+    })
+
+    result = summarize_collision_temporal(df, "hour")
+    result = result.set_index("hour")
+
+    assert result.loc[8, "total_collisions"] == 2
+    assert result.loc[8, "known_injury_status"] == 1
+    assert result.loc[8, "injury_proportion"] == 1
+
+    assert result.loc[17, "known_injury_status"] == 0
+    assert pd.isna(result.loc[17, "injury_proportion"])
