@@ -44,11 +44,10 @@ def test_prepare_collision_data_injury_flags():
 
     result = prepare_collision_data(df)
 
-    assert result["injury_flag"].iloc[:5].tolist() == [0, 1, 1, 1, 1]
+    assert result["injury_flag"].tolist() == [0, 1, 1, 1, 1, 1]
     assert result["severe_injury_flag"].iloc[:5].tolist() == [0, 0, 0, 1, 1]
 
-    # Unknown injury severity should not be classified as no injury.
-    assert pd.isna(result["injury_flag"].iloc[5])
+    # Unspecified Injury indicates injury with unknown severity.
     assert pd.isna(result["severe_injury_flag"].iloc[5])
 
 

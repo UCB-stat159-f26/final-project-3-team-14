@@ -35,6 +35,7 @@ def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
         "Minor Injury": 1,
         "Serious Injury": 1,
         "Fatal": 1,
+        "Unspecified Injury": 1,
     }
 
     # Group serious and fatal collisions into a separate category.
@@ -44,9 +45,10 @@ def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
         "Minor Injury": 0,
         "Serious Injury": 1,
         "Fatal": 1,
+        "Unspecified Injury": pd.NA,
     }
 
-    # Unspecified injury severity remains missing.
+    # Unspecified Injury is treated as an injury with unknown severity.
     data["injury_flag"] = (
         data["Injury Severity"].map(injury_map).astype("Int64")
     )
