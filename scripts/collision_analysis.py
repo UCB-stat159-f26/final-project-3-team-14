@@ -1,10 +1,13 @@
-"""Functions for analyzing Berkeley traffic collision data."""
+"""
+Functions for analyzing Berkeley traffic collision data.
+"""
 
 import pandas as pd
 
 
 def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
-    """Filter collisions by local date and create injury indicators.
+    """
+    Filter collisions by local date and create injury indicators.
 
     Parameters
     ----------
@@ -35,6 +38,7 @@ def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
         "Minor Injury": 1,
         "Serious Injury": 1,
         "Fatal": 1,
+        "Unspecified Injury": 1,
     }
 
     # Group serious and fatal collisions into a separate category.
@@ -46,7 +50,7 @@ def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
         "Fatal": 1,
     }
 
-    # Unspecified injury severity remains missing.
+    # Unspecified injury counts as an injury but not as a severe injury.
     data["injury_flag"] = (
         data["Injury Severity"].map(injury_map).astype("Int64")
     )
@@ -58,7 +62,8 @@ def prepare_collision_data(df, start="2024-01-01", end="2026-01-01"):
 
 
 def summarize_collision_locations(df):
-    """Summarize collision frequency and injury proportions by location.
+    """
+    Summarize collision frequency and injury proportions by location.
 
     Parameters
     ----------
