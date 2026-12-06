@@ -1,4 +1,6 @@
-"""Tests for collision data preparation and location summaries."""
+"""
+Tests for collision data preparation and location summaries.
+"""
 
 import pandas as pd
 
@@ -49,6 +51,7 @@ def test_prepare_collision_data_injury_flags():
     assert result["severe_injury_flag"].iloc[:5].tolist() == [0, 0, 0, 1, 1]
 
     # Unspecified Injury indicates injury with unknown severity.
+    assert result["injury_flag"].iloc[5] == 1
     assert pd.isna(result["severe_injury_flag"].iloc[5])
 
 
