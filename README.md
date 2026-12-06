@@ -39,8 +39,7 @@ traffic collisions, and the relationships among these datasets:
    week?
 4. Do periods with more discretionary police stops also have higher arrest and
    citation rates?
-5. Do traffic collision hotspots coincide with locations that have the highest
-   proportions of injury-producing collisions?
+5. Do collision hotspots also have the highest injury proportions?
 6. Do periods with more traffic collisions also have higher injury proportions?
 7. How do the spatial distributions of discretionary police stops,
    public-initiated calls for service, and traffic collisions compare across
