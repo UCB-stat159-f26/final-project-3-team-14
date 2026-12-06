@@ -14,9 +14,11 @@ PUBLIC_CALL_SOURCES = {
 }
 
 
-def prepare_calls_for_service_data(df, start, end):
+def prepare_calls_for_service_data(
+    df, start, end, public_only=False, require_zip=False
+):
     """
-    Prepare direct public calls for ZIP-level analysis.
+    Prepare Berkeley calls-for-service data for analysis.
 
     Parameters
     ----------
@@ -26,11 +28,21 @@ def prepare_calls_for_service_data(df, start, end):
         Inclusive local start date.
     end : str
         Exclusive local end date.
+    public_only : bool, default=False
+        Keep only direct public call sources.
+    require_zip : bool, default=False
+        Drop records without a valid reported ZIP code.
 
     Returns
     -------
     pd.DataFrame
-        One direct public call per incident with a standardized ZIP code.
+        One Berkeley call per incident with a standardized ``zip_code`` column.
+
+    Notes
+    -----
+    Use ``public_only=True`` and ``require_zip=True`` for the ZIP-level
+    cross-dataset analysis. Leave both options ``False`` for analyses of all
+    Berkeley call incidents, including officer-initiated events.
     """
     data = df.copy()
     # Filter dates in Berkeley local time rather than in UTC.
@@ -43,8 +55,10 @@ def prepare_calls_for_service_data(df, start, end):
         (data["CreateDatetime"] >= start_date)
         & (data["CreateDatetime"] < end_date)
         & data["City"].eq("BERKELEY")
-        & data["Source"].isin(PUBLIC_CALL_SOURCES)
     ].copy()
+
+    if public_only:
+        data = data.loc[data["Source"].isin(PUBLIC_CALL_SOURCES)].copy()
 
     # Standardize numeric ZIP codes before joining them to Census ZCTAs.
     data["zip_code"] = (
@@ -53,6 +67,7 @@ def prepare_calls_for_service_data(df, start, end):
         .astype("string")
         .str.zfill(5)
     )
-    data = data.dropna(subset=["zip_code"])
+    if require_zip:
+        data = data.dropna(subset=["zip_code"])
 
     return data.drop_duplicates("Incident Number").reset_index(drop=True)
