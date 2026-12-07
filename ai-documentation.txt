@@ -111,3 +111,126 @@ hourly = hourly.reset_index()
 Fill missing collision counts with zero, but leave the injury proportion
 undefined when there are no observations. Exclude these groups when
 calculating confidence intervals and correlations.
+
+Conversation 5
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+I have a ternary scatter plot with several ZIP profiles clustered near the
+center. I want to draw a dashed box around that region and show the same
+region in a magnified inset. How can I define the box so the main plot and
+the inset always use exactly the same limits?
+
+AI response:
+Define the zoom limits once, then reuse them for both the rectangle and the
+inset axes. This keeps the highlighted region consistent if you later adjust
+the zoom range.
+
+```python
+x_min, x_max = 0.39, 0.69
+y_min, y_max = 0.19, 0.41
+
+ax.add_patch(plt.Rectangle(
+    (x_min, y_min), x_max - x_min, y_max - y_min,
+    fill=False, edgecolor='#8594A5', linestyle=(0, (4, 4))
+))
+
+inset.set_xlim(x_min, x_max)
+inset.set_ylim(y_min, y_max)
+inset.set_aspect('equal', adjustable='box')
+```
+
+Keep the ternary grid drawing code the same in the inset. The inset should
+only change the visible coordinate range, not recompute the profiles.
+
+Conversation 6
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+After adding the magnified ternary inset, I want to connect the dashed zoom
+box to the inset without estimating the connector endpoints in figure
+coordinates. Is there a Matplotlib object that can connect a data point in
+the main axis to a corner of the inset?
+
+AI response:
+Use `ConnectionPatch`. Set `coordsA` to `ax.transData` for the zoom-box corner
+and `coordsB` to `inset.transAxes` for an inset corner. This keeps the
+connectors attached when the figure size changes.
+
+```python
+connector = ConnectionPatch(
+    xyA=(x_max, y_max), coordsA=ax.transData,
+    xyB=(0, 1), coordsB=inset.transAxes,
+    color='#A4B0BD', linewidth=0.8, linestyle=(0, (4, 4)),
+    clip_on=False,
+)
+fig.add_artist(connector)
+```
+
+Adding a second connector from `(x_max, y_min)` to `(0, 0)` is usually enough
+to make the zoom relationship clear without adding visual clutter.
+
+Conversation 7
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+My ZIP choropleth includes a large water area because the ZCTA polygons extend
+beyond Berkeley. I want to display only the portion of each ZCTA inside the
+City of Berkeley boundary without changing event assignments. How can I crop
+the geometry before plotting?
+
+AI response:
+Intersect the display geometry with the city boundary after calculating the
+ZIP-level counts. This changes only the plotted polygons, not the event counts
+or shares used for the analysis.
+
+```python
+city_shape = city.geometry.union_all()
+map_summary = zctas[['ZCTA5', 'geometry']].copy()
+map_summary['geometry'] = map_summary.geometry.intersection(city_shape)
+map_summary = map_summary.loc[~map_summary.geometry.is_empty].copy()
+```
+
+Use the union of these clipped display geometries for the outer outline. Do
+not plot the original city boundary separately if it contains an administrative
+water boundary that is outside the displayed land polygons.
+
+Conversation 8
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+I am making pairwise ZIP slope charts from event-share ranks. Some ZIPs have
+tied zero shares, and their labels overlap at the bottom of the panel. How can
+I preserve tied ranks instead of jittering them and still avoid clipping the
+lowest labels?
+
+AI response:
+Use average ranks and combine labels that share the same endpoint rank. Then
+set the lower y-axis limit from the observed maximum rank with a small margin.
+
+```python
+summary['stops_rank'] = summary['stops_share'].rank(
+    method='average', ascending=False
+)
+
+for rank, group in rank_data.groupby('stops_rank', sort=True):
+    labels = '\n'.join(group['zip_code'].tolist())
+    ax.text(1.08, rank, labels, ha='left', va='center')
+
+ax.set_ylim(max_rank + 0.75, 0.35)
+```
+
+This keeps rank 1 at the top, treats tied ZIPs consistently, and leaves room
+for the multiline label at the bottom.
