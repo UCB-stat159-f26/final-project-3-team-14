@@ -2,7 +2,7 @@
 
 *Patterns and Relationships in Calls for Service, Police Stops, and Traffic Collisions*
 
-[![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml)
+[![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main)
 
 **Authors:** Yushi Han, Chengjing Yang, Zhecen Zhou, and Joshua Ren<br>
 **Affiliation:** University of California, Berkeley<br>
@@ -85,6 +85,10 @@ make all
 ```
 
 `make all` executes the complete analysis pipeline, proceeding through the notebooks in order.
+
+Alternatively, use the Binder badge above to launch an interactive Jupyter
+environment from the `main` branch. The first launch may take a few minutes
+while Binder builds the project environment.
 
 ## Testing
 
