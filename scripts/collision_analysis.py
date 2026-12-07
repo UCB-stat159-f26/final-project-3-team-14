@@ -95,3 +95,33 @@ def summarize_collision_locations(df):
     return summary.sort_values(
         "total_collisions", ascending=False
     ).reset_index()
+
+def summarize_collision_temporal(df, group_by):
+    """Summarize collision frequency and injury proportions by time.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Prepared collision data with injury indicators.
+    group_by : str or list of str
+        Temporal variables used to group collision records.
+
+    Returns
+    -------
+    pd.DataFrame
+        Collision counts and injury proportions for each time group.
+    """
+    # Aggregate collision records by temporal variables.
+    summary = df.groupby(group_by).agg(
+        total_collisions=("injury_flag", "size"),
+        known_injury_status=("injury_flag", "count"),
+        injury_collisions=("injury_flag", "sum"),
+    )
+
+    # Exclude unknown injury status from the denominator.
+    summary["injury_proportion"] = (
+        summary["injury_collisions"]
+        / summary["known_injury_status"].replace(0, pd.NA)
+    )
+
+    return summary.reset_index()
