@@ -90,6 +90,13 @@ Alternatively, use the Binder badge above to launch an interactive Jupyter
 environment from the `main` branch. The first launch may take a few minutes
 while Binder builds the project environment.
 
+To render the project website, run the following command from the repository
+root. The rendered files are written to `website/_site/`.
+
+```bash
+quarto render
+```
+
 ## Testing
 
 Reusable Python code is tested with `pytest`. With the project environment activated, run the following command from the repository root:
