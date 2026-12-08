@@ -64,36 +64,49 @@ h3 {
 }
 
 .dataset-item {
+  border: 1px solid #dce3e9;
   border-top: 3px solid var(--navbar);
-  padding-top: 0.8rem;
+  padding: 1.2rem 1.25rem;
 }
 
 .dataset-item h3 {
-  margin-top: 0;
-  font-size: 1.1rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.18rem;
+}
+
+.calls-dataset {
+  border-top-color: var(--calls);
+}
+
+.stops-dataset {
+  border-top-color: var(--stops);
+}
+
+.collisions-dataset {
+  border-top-color: var(--collisions);
 }
 
 .finding-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
 }
 
 .finding-item {
-  align-self: start;
-  border-left: 3px solid var(--cross-dataset);
-  padding: 0.1rem 0 0.1rem 1rem;
+  border: 1px solid #dce3e9;
+  border-top: 3px solid var(--cross-dataset);
+  padding: 1.2rem 1.25rem;
 }
 
 .calls-finding {
-  border-color: var(--calls);
+  border-top-color: var(--calls);
 }
 
 .stops-finding {
-  border-color: var(--stops);
+  border-top-color: var(--stops);
 }
 
 .collisions-finding {
-  border-color: var(--collisions);
+  border-top-color: var(--collisions);
 }
 
 .finding-label {

@@ -31,19 +31,19 @@ appropriate to its question.
 
 ::: {.dataset-grid}
 
-::: {.dataset-item}
+::: {.dataset-item .calls-dataset}
 ### Calls for Service
 
 [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats) records public reports and dispatch activity from 2021 to the present.
 :::
 
-::: {.dataset-item}
+::: {.dataset-item .stops-dataset}
 ### Police Stops
 
 [Berkeley PD Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data) records stop activity from 2024 to the present.
 :::
 
-::: {.dataset-item}
+::: {.dataset-item .collisions-dataset}
 ### Traffic Collisions
 
 [Collision Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety) records reported traffic collisions from 2011 to the present.
