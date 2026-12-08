@@ -1,7 +1,128 @@
+<div class="overview-meta">
+<div><strong>Authors:</strong> Yushi Han, Chengjing Yang, Zhecen Zhou, and Joshua Ren</div>
+<div><strong>Affiliation:</strong> University of California, Berkeley</div>
+<div><strong>Course:</strong> STAT 159/259 Final Project</div>
+</div>
+
+::: {.overview-actions}
 [![GitHub repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&style=flat)](https://github.com/UCB-stat159-f26/final-project-3-team-14) [![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml) [![](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main)
+:::
 
-[View the full main narrative notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/08_main-narrative.ipynb)
+## Project Background
 
-[View the data download and EDA notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/00_download-and-initial-eda.ipynb)
+The Berkeley Police Department publishes public records on calls for service,
+police stops, and traffic collisions. These records describe different parts of
+the same urban environment: reported needs for service, discretionary police
+activity, and traffic safety events. Taken together, they offer a way to study
+patterns that are often considered separately.
 
-Project overview in progress.
+This project asks how those patterns vary over time, across incident outcomes,
+and throughout Berkeley. Connecting the three sources helps distinguish shared
+concentration from dataset-specific patterns, while preserving the different
+processes each record captures. The analyses are descriptive and do not
+identify causal effects of policing, reporting behavior, or traffic conditions.
+
+## Data at a Glance
+
+All analyses use fixed raw CSV snapshots downloaded on December 2, 2026 from
+the [Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
+The datasets have different coverage periods, so each analysis uses the period
+appropriate to its question.
+
+::: {.dataset-grid}
+
+::: {.dataset-item}
+### Calls for Service
+
+[Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats) records public reports and dispatch activity from 2021 to the present.
+:::
+
+::: {.dataset-item}
+### Police Stops
+
+[Berkeley PD Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data) records stop activity from 2024 to the present.
+:::
+
+::: {.dataset-item}
+### Traffic Collisions
+
+[Collision Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety) records reported traffic collisions from 2011 to the present.
+:::
+
+:::
+
+The cross-dataset analysis uses the shared period from January 1, 2024 through
+December 31, 2025 to place all three sources on a common temporal footing. For
+download details and the initial data checks, [inspect the data download and
+EDA notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/00_download-and-initial-eda.ipynb).
+
+## Analysis Highlights
+
+The project addresses seven research questions through four connected analysis
+areas. Each page preserves the relevant definitions, methods, figures, and full
+computational notebook.
+
+::: {.finding-grid}
+
+::: {.finding-item .calls-finding}
+<div class="finding-label">Calls for Service · Q1–Q2</div>
+
+The calls analyses connect incident demand, priority, and disposition. They
+separate changes in call volume from the incident-specific patterns that shape
+how reported events are resolved.
+
+[Explore calls for service](website/analysis/calls-for-service.qmd)
+:::
+
+::: {.finding-item .stops-finding}
+<div class="finding-label">Police Stops · Q3–Q4</div>
+
+The stops analyses examine when discretionary stops occur and how arrest and
+citation outcomes vary. Reading the two questions together distinguishes stop
+activity from the outcomes observed within that activity.
+
+[Explore police stops](website/analysis/police-stops.qmd)
+:::
+
+::: {.finding-item .collisions-finding}
+<div class="finding-label">Traffic Collisions · Q5–Q6</div>
+
+The collision analyses ask whether the places and periods with the most
+reported collisions also carry the greatest injury burden. They connect
+location-level patterns with hourly and day-of-week variation in traffic safety.
+
+::: {.finding-image}
+![](outputs/q6_temporal-heatmaps.png){fig-alt="Paired heatmaps showing collision frequency and injury proportion by hour of day and day of week."}
+:::
+
+[Explore traffic collisions](website/analysis/traffic-collisions.qmd)
+:::
+
+::: {.finding-item .cross-dataset-finding}
+<div class="finding-label">Cross-dataset Analysis · Q7</div>
+
+The cross-dataset analysis brings calls, discretionary stops, and collisions
+into a common ZIP-level view. It asks where the three spatial patterns align
+and where individual ZIPs retain distinct event profiles.
+
+::: {.finding-image}
+![](outputs/q7_zip-event-concentration.png){fig-alt="Ternary plot showing the relative concentration of calls for service, discretionary stops, and traffic collisions across Berkeley ZIP codes."}
+:::
+
+[Explore cross-dataset analysis](website/analysis/cross-dataset.qmd)
+:::
+
+:::
+
+## Interpretation and Limitations
+
+Together, the analyses demonstrate the value of reading BPD records as
+complementary sources rather than as isolated datasets. Their different
+perspectives make it possible to compare temporal activity, incident outcomes,
+traffic safety, and shared spatial concentration across Berkeley.
+
+The results still describe administrative records rather than the causes of
+those patterns. The three datasets reflect different reporting and collection
+processes, their coverage periods differ, and traffic exposure is unavailable.
+Readers looking for the integrated interpretation, methods, and complete set
+of results can [read the full main narrative](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/08_main-narrative.ipynb).

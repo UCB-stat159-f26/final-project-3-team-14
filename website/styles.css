@@ -10,17 +10,126 @@
 
 body {
   color: var(--body-text);
+  line-height: 1.65;
 }
 
 .navbar {
   background-color: var(--navbar);
 }
 
-.navbar a,
+.navbar .nav-link,
 .navbar .navbar-brand {
   color: #ffffff;
 }
 
 a {
   color: #2f6f9f;
+}
+
+#title-block-header {
+  margin-bottom: 1.4rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--body-text);
+}
+
+.overview-meta {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0 0 0.5rem;
+  color: #5d6873;
+  font-size: 0.95rem;
+}
+
+.overview-actions {
+  margin: 0.75rem 0 1.6rem;
+}
+
+.overview-actions img {
+  vertical-align: text-bottom;
+}
+
+.dataset-grid,
+.finding-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.dataset-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dataset-item {
+  border-top: 3px solid var(--navbar);
+  padding-top: 0.8rem;
+}
+
+.dataset-item h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.finding-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.finding-item {
+  align-self: start;
+  border-left: 3px solid var(--cross-dataset);
+  padding: 0.1rem 0 0.1rem 1rem;
+}
+
+.calls-finding {
+  border-color: var(--calls);
+}
+
+.stops-finding {
+  border-color: var(--stops);
+}
+
+.collisions-finding {
+  border-color: var(--collisions);
+}
+
+.finding-label {
+  color: #5d6873;
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.finding-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 8 / 5;
+  margin: 1.25rem 0 1rem;
+  overflow: hidden;
+}
+
+.finding-image p {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.finding-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .dataset-grid,
+  .finding-grid {
+    grid-template-columns: 1fr;
+  }
 }
