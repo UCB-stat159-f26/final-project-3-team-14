@@ -1,3 +1,7 @@
 ---
 title: "Cross-dataset Analysis"
 ---
+
+[View the Q7 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/07_cross-dataset-spatial-comparison.ipynb)
+
+Analysis in progress.

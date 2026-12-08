@@ -2,3 +2,13 @@
 title: "About"
 toc: false
 ---
+
+[View the contributions and reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb)
+
+## Author Contributions
+
+Team-approved contributions will be added here.
+
+## Personal Reflections
+
+Individual reflections will be added here.

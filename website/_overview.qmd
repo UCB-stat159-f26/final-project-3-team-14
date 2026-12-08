@@ -1,1 +1,7 @@
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main)
+[![GitHub repository](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&style=flat)](https://github.com/UCB-stat159-f26/final-project-3-team-14) [![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml) [![](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main)
+
+[View the full main narrative notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/08_main-narrative.ipynb)
+
+[View the data download and EDA notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/00_download-and-initial-eda.ipynb)
+
+Project overview in progress.

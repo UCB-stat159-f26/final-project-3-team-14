@@ -1,3 +1,9 @@
 ---
 title: "Calls for Service"
 ---
+
+[View the Q1 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/01_calls-for-service-volume-and-priority.ipynb)
+
+[View the Q2 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/02_calls-for-service-outcomes.ipynb)
+
+Analysis in progress.
