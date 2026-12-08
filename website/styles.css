@@ -1,0 +1,26 @@
+:root {
+  --calls: #3b7fba;
+  --stops: #d5892f;
+  --collisions: #2c8c7d;
+  --cross-dataset: #667b91;
+  --body-text: #303a44;
+  --navbar: #263d50;
+  --secondary-background: #f3f6f9;
+}
+
+body {
+  color: var(--body-text);
+}
+
+.navbar {
+  background-color: var(--navbar);
+}
+
+.navbar a,
+.navbar .navbar-brand {
+  color: #ffffff;
+}
+
+a {
+  color: #2f6f9f;
+}
