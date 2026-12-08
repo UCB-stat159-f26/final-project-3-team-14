@@ -3,11 +3,64 @@ title: "About"
 toc: false
 ---
 
-[View the contributions and reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb)
+## Team
+
+Four team members examine complementary patterns in calls for service, police
+stops, and traffic collisions. Together, the analyses connect each dataset's
+own questions with a cross-dataset question.
+
+::: {.team-grid}
+
+::: {.team-member .calls-member}
+### Yushi Han
+
+<div class="member-focus">Calls for Service · Q1–Q2</div>
+
+Yushi studies how call volume relates to high-priority incidents and how call
+outcomes vary across incident types and priority levels.
+
+[hanyushi236644@berkeley.edu](mailto:hanyushi236644@berkeley.edu)
+:::
+
+::: {.team-member .stops-member}
+### Chengjing Yang
+
+<div class="member-focus">Police Stops · Q3–Q4</div>
+
+Chengjing examines when discretionary stops occur and how arrest and citation
+rates vary with stop activity.
+
+[cy1210@berkeley.edu](mailto:cy1210@berkeley.edu)
+:::
+
+::: {.team-member .collisions-member}
+### Zhecen Zhou
+
+<div class="member-focus">Traffic Collisions · Q5–Q6</div>
+
+Zhecen investigates the relationship between collision hotspots, injury
+proportions, and temporal variation in traffic safety.
+
+[zhou0309@berkeley.edu](mailto:zhou0309@berkeley.edu)
+:::
+
+::: {.team-member .cross-dataset-member}
+### Joshua Ren
+
+<div class="member-focus">Cross-dataset Analysis · Q7</div>
+
+Joshua compares the ZIP-level spatial distributions of public-initiated calls,
+discretionary stops, and traffic collisions.
+
+[joshua_ren@berkeley.edu](mailto:joshua_ren@berkeley.edu)
+:::
+
+:::
 
 ## Author Contributions
 
-Team-approved contributions will be added here.
+Team-approved contributions will be added here. The complete record will also
+be available in the [Contributions and Reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb).
 
 ## Personal Reflections
 

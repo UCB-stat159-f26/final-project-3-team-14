@@ -127,9 +127,53 @@ h3 {
   object-fit: contain;
 }
 
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.team-member {
+  border: 1px solid #dce3e9;
+  border-top: 3px solid var(--cross-dataset);
+  padding: 1.2rem 1.25rem;
+}
+
+.team-member h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.calls-member {
+  border-top-color: var(--calls);
+}
+
+.stops-member {
+  border-top-color: var(--stops);
+}
+
+.collisions-member {
+  border-top-color: var(--collisions);
+}
+
+.member-focus {
+  margin: 0.4rem 0 0.9rem;
+  color: #5d6873;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.team-member p {
+  margin-bottom: 0.85rem;
+}
+
 @media (max-width: 767px) {
   .dataset-grid,
-  .finding-grid {
+  .finding-grid,
+  .team-grid {
     grid-template-columns: 1fr;
   }
 }
