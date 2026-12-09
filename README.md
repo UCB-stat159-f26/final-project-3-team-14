@@ -2,7 +2,7 @@
 
 *Patterns and Relationships in Calls for Service, Police Stops, and Traffic Collisions*
 
-[![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main)
+[![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main) [![Website](https://img.shields.io/badge/Website-GitHub%20Pages-8250DF?logo=githubpages&logoColor=white)](https://ucb-stat159-f26.github.io/final-project-3-team-14/)
 
 **Authors:** Yushi Han, Chengjing Yang, Zhecen Zhou, and Joshua Ren<br>
 **Affiliation:** University of California, Berkeley<br>
@@ -12,7 +12,7 @@
 
 The Berkeley Police Department (BPD) makes a wide range of police records publicly available, offering an opportunity to better understand local police activity and reported incidents. In this project, we focus on three types of records: calls for service, police stops, and traffic collisions.
 
-The analysis covers temporal variation, spatial distributions, and incident characteristics for each individual dataset. In addition, we investigate the associations between discretionary police stops, calls for service, and traffic collisions.
+The analysis covers temporal variation, spatial distributions, and incident characteristics for each individual dataset. In addition, we investigate the associations between discretionary police stops, calls for service, and traffic collisions. Results, figures, and interpretations from all seven research questions are available on the [project website](https://ucb-stat159-f26.github.io/final-project-3-team-14/).
 
 ## Data Sources
 
@@ -96,6 +96,8 @@ root. The rendered files are written to `website/_site/`.
 ```bash
 quarto render
 ```
+
+GitHub Actions automatically renders and deploys the website whenever updates reach `main`.
 
 ## Testing
 
