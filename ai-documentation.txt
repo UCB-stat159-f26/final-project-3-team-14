@@ -234,3 +234,64 @@ ax.set_ylim(max_rank + 0.75, 0.35)
 
 This keeps rank 1 at the top, treats tied ZIPs consistently, and leaves room
 for the multiline label at the bottom.
+
+Conversation 9
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+The Analysis Highlights cards on my Quarto overview page currently use only a
+colored left border. I want them to match the Team cards, which have a thin
+border around all sides and a colored strip across the top. Can I make that
+change in CSS without changing the Markdown card structure?
+
+AI response:
+Yes. Keep the existing card classes and change the base card to use a light
+border with a top border. Use `border-top-color` for each topic-specific class
+so the remaining edges stay neutral.
+
+```css
+.finding-item {
+  border: 1px solid #dce3e9;
+  border-top: 3px solid var(--cross-dataset);
+  padding: 1.2rem 1.25rem;
+}
+
+.calls-finding {
+  border-top-color: var(--calls);
+}
+```
+
+Apply the same pattern to the stops and collisions classes. This preserves the
+existing QMD structure while making the data, team, and analysis cards use the
+same visual language.
+
+Conversation 10
+
+User: Joshua Ren
+AI tool: OpenAI Codex
+Model: gpt-5.6-terra high
+
+User prompt:
+I want to keep the homepage content in a separate Quarto file so that
+`index.qmd` stays short, but I do not want the content file to be rendered as
+another standalone page. What is a simple project structure for this?
+
+AI response:
+Use a leading underscore for the included file, then include it from the
+actual homepage. Keeping an explicit `project.render` list also makes it clear
+which files are public website pages.
+
+```markdown
+---
+title: "Berkeley Police Transparency Data Analysis"
+---
+
+{{< include /website/_overview.qmd >}}
+```
+
+The `_overview.qmd` file can contain only the page body. Include `index.qmd`
+in `project.render`, but do not list `_overview.qmd`, so Quarto renders the
+homepage without creating a separate overview URL.
