@@ -1,9 +1,150 @@
 ---
 title: "Traffic Collisions"
+subtitle: "Spatial and Temporal Patterns of Collision Frequency and Injury"
+author: "Zhecen Zhou"
 ---
+
+## Introduction
+
+Traffic collision frequency and injury proportions capture different
+aspects of traffic safety. Locations or time periods with more reported
+collisions do not necessarily have a higher proportion of collisions
+involving injuries.
+
+Using Berkeley Police Department collision records from 2024 and 2025,
+this analysis examines two research questions:
+
+- **Q5:** Do collision hotspots also have the highest injury proportions?
+- **Q6:** Do periods with more traffic collisions also have higher
+  injury proportions?
+
+## Data Overview
+
+The analysis uses reported traffic collisions in Berkeley between
+January 1, 2024, and December 31, 2025.
+
+::: {.dataset-grid}
+
+::: {.dataset-item .collisions-dataset}
+### 1,661
+
+Reported collisions
+:::
+
+::: {.dataset-item .collisions-dataset}
+### 765
+
+Reported accident locations
+:::
+
+::: {.dataset-item .collisions-dataset}
+### 64.24%
+
+Overall injury proportion
+:::
+
+:::
+
+Among the 1,661 reported collisions, 1,067 are classified as
+injury-producing and 594 involve no injury.
+
+Collisions classified as possible, minor, serious, fatal, or
+unspecified injuries are included in the injury-producing category.
+Records with missing injury status are excluded from the denominator
+when calculating injury proportions.
+
+The analysis distinguishes collision frequency from injury proportion
+and considers statistical uncertainty when comparing locations and
+time periods.
 
 [View the Q5 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb)
 
 [View the Q6 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)
 
-Analysis in progress.
+## Q5: Collision Hotspots and Injury
+
+**Research Question:** Do collision hotspots also have the highest
+injury proportions?
+
+Collision frequency identifies locations where collisions are frequently
+reported, while injury proportion describes the share of collisions
+that involve injuries. Comparing these measures helps determine
+whether collision hotspots also have higher injury proportions.
+
+### Collision Frequency by Location
+
+Ashby Avenue and San Pablo Avenue recorded the highest number of
+collisions (20), followed by Ashby Avenue and Sacramento Street (18)
+and Haste Street and Shattuck Avenue (17).
+
+Several of the most frequently reported collision locations are
+along Ashby Avenue.
+
+![Locations with the highest reported collision counts in Berkeley, 2024–2025.](../../outputs/q5_top-collision-locations.png){#fig-q5-frequency width="100%"}
+
+### Injury Proportion by Location
+
+Many accident locations have relatively few observations. The median
+number of collisions per location is one, and 75% of locations have
+no more than two reported collisions.
+
+To reduce the influence of small sample sizes, we restrict the main
+comparison to locations with at least five collisions with known
+injury status. This retains 81 locations covering 633 reported
+collisions.
+
+![Locations with the highest observed injury proportions and 95% Wilson confidence intervals.](../../outputs/q5_injury-proportions.png){#fig-q5-injury width="100%"}
+
+Ten eligible locations have an observed injury proportion of 100%.
+However, these estimates are based on only five to nine collisions.
+
+The confidence intervals highlight the uncertainty associated with
+small samples. Injury proportions should therefore be interpreted
+alongside collision counts.
+
+### Spatial Comparison
+
+![Spatial comparison of collision frequency and injury proportions across Berkeley.](../../outputs/q5_spatial-comparison.png){#fig-q5-spatial width="100%"}
+
+Locations with frequent collisions and locations with high injury
+proportions do not always follow the same spatial pattern.
+
+The maps use the same geographic extent and eligible locations
+with consistent coordinates. Shattuck Avenue and University Avenue
+are excluded from the highlighted spatial comparison because of
+inconsistent coordinates, but remain in the non-spatial analysis.
+
+### Statistical Results
+
+We use Spearman rank correlation to evaluate the relationship
+between collision frequency and injury proportion across the
+81 eligible locations.
+
+| Measure | Result |
+|:--------|-------:|
+| Eligible locations | 81 |
+| Spearman correlation | -0.0416 |
+| p-value | 0.7125 |
+| Highest-frequency locations, including ties | 16 |
+| Highest-injury-proportion locations, including ties | 10 |
+| Overlapping locations | 0 |
+| Jaccard similarity | 0.000 |
+
+The correlation indicates little evidence of a monotonic
+relationship between collision frequency and injury proportion.
+
+The robustness analysis produces similarly weak correlations
+when using minimum sample sizes of three and five collisions.
+A more positive correlation appears at a threshold of ten,
+although only 19 locations remain.
+
+::: {.callout-note}
+## Key Finding
+
+Collision hotspots do not necessarily have the highest injury
+proportions. Collision frequency and injury proportion capture
+different aspects of traffic safety and should be considered
+together.
+:::
+
+[Explore the complete Q5 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb)
