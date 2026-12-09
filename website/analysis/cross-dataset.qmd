@@ -24,9 +24,10 @@ Berkeley?
 
 ### Data
 
-The analysis uses fixed December 2, 2026 snapshots of BPD Calls for Service,
-Stop Data, and Collision Data. All three datasets are restricted to January 1,
-2024 through December 31, 2025.
+This analysis uses three datasets from the Berkeley Police Department (BPD):
+Calls for Service, Stop Data, and Collision Data. All three datasets were
+downloaded on December 2, 2026. The analysis covers January 1, 2024 through
+December 31, 2025, the complete period shared by all three datasets.
 
 ### Definitions and Assumptions
 
@@ -38,98 +39,109 @@ and analysis.
 - **Discretionary stops** exclude call-for-service and information-based
   stops.
 - **Spatial unit and assignment:** 2020 Census ZIP Code Tabulation Areas
-  (ZCTAs), clipped to the City of Berkeley, approximate USPS ZIP codes. Calls
-  use reported ZIP codes, while stop and collision points are assigned to their
-  containing ZCTA after restriction to Berkeley.
-- **Event share:** each ZIP's count is divided by the Berkeley total for that
-  dataset. Shares therefore describe within-dataset spatial concentration, not
-  total event volume across datasets.
-
-$$
-s_{z,d} = \frac{n_{z,d}}{\sum_{z'} n_{z',d}}
-$$
-
-Here, $n_{z,d}$ is the included count for ZIP $z$ and event type $d$. All
-89,536 prepared calls had an analysis ZIP. Spatial assignment matched 5,253 of
-5,271 prepared discretionary stops (99.7%) and 1,647 of 1,661 prepared traffic
-collisions (99.2%) to an analysis ZIP.
+  (ZCTAs), clipped to the City of Berkeley, are used to approximate USPS ZIP
+  codes. Calls are grouped by their reported ZIP codes. Stops and collisions
+  within Berkeley are assigned to ZCTAs based on their coordinates.
+- **Event share:** the number of events in each ZIP is divided by the total
+  number of included events across Berkeley for that dataset. This allows
+  us to compare spatial distributions across datasets with different
+  numbers of events.
+  $$
+  s_{z,d} = \frac{n_{z,d}}{\sum_{z'} n_{z',d}}
+  $$
+  Here, $n_{z,d}$ denotes the number of included events of type $d$ in ZIP $z$.
+  All 89,536 prepared calls had a ZIP code included in the analysis. Spatial
+  assignment was successful for 5,253 of 5,271 prepared discretionary stops
+  (99.7%) and 1,647 of 1,661 prepared traffic collisions (99.2%).
 
 ### Spatial Distribution
 
-I first examine where each event type is concentrated. Each map shows a ZIP's
-share of events within one dataset. The common geographic extent and 0–30%
-color scale make the degree of spatial concentration comparable across calls,
-stops, and collisions.
+I first compare the spatial distribution of each event type. Each map shows
+the proportion of events recorded in each ZIP for one dataset. All three
+maps use the same geographic extent and color scale (0–30%) to allow direct
+comparison.
 
 ::: {.q7-figure}
 ![ZIP-level event shares for calls for service, discretionary stops, and traffic collisions in Berkeley, 2024–2025. All three panels use the same geographic extent and a 0–30% color scale.](../../outputs/q7_zip-event-share-maps.png){#fig-q7-share-maps fig-alt="Three maps show ZIP-level shares for calls, discretionary stops, and traffic collisions. ZIP 94704 has the highest share in each panel." .lightbox}
 :::
 
-ZIP 94704 accounts for 26.2% of calls for service, 27.6% of discretionary
-stops, and 24.8% of traffic collisions. ZIPs 94702, 94703, and 94710 also
-carry relatively large shares, although their ordering differs by event type.
-The maps therefore show substantial spatial overlap. However, they do not
-quantify the relative shares of the three event types within each ZIP.
+ZIP 94704 accounts for the largest share of events in all three datasets:
+26.2% of calls for service, 27.6% of discretionary stops, and 24.8% of
+traffic collisions. ZIPs 94702, 94703, and 94710 also have relatively high
+event shares, although their rankings differ across datasets.
+
+The maps suggest that the three event types tend to be concentrated in
+similar areas. However, some ZIPs may be more strongly associated with one
+event type than the others. The next analysis examines these differences.
 
 ### Relative Event Concentration
 
-To examine that balance, I next rescale each ZIP's three already-normalized
-event shares to sum to one. Position in the ternary plot represents a ZIP's
-relative event profile rather than its raw number of recorded events. Bubble
-area represents the mean event share across the three datasets, and the inset
-separates the closely clustered central profiles.
+To compare the relative concentration of the three event types within each
+ZIP, I normalize its three event shares so that they sum to one. Each point
+in the ternary plot represents a ZIP. Its position shows the relative
+concentration of calls, stops, and collisions, while its bubble area
+represents the average event share across the three datasets. The inset
+provides a closer view of the ZIPs near the center.
 
 ::: {.q7-figure}
-![Ternary profiles of ZIP-level event shares. Position reflects the normalized relative profile, bubble area represents mean event share, and the inset separates closely clustered profiles.](../../outputs/q7_zip-event-concentration.png){#fig-q7-concentration fig-alt="A ternary plot compares the relative concentration of calls, discretionary stops, and traffic collisions across ZIP codes. An inset enlarges the clustered central profiles." .lightbox}
+![Ternary profiles of ZIP-level event shares. Point positions represent relative concentration, bubble areas represent mean event shares, and the inset provides a closer view of the central profiles.](../../outputs/q7_zip-event-concentration.png){#fig-q7-concentration fig-alt="A ternary plot compares the relative concentration of calls, discretionary stops, and traffic collisions across ZIP codes. An inset enlarges the clustered central profiles." .lightbox}
 :::
 
-Most ZIPs with appreciable event volume lie near the equal-share reference,
-indicating broadly similar relative concentration across the three datasets.
-ZIP 94720 is relatively stop-heavy. In contrast, ZIPs 94608, 94609, and 94618
-fall at the calls vertex because no stops or collisions were assigned to them
-in the analysis. Those zero assigned records do not establish that no such
-events occurred in those areas. The ternary plot makes it easier to identify
-ZIPs whose mix of calls, stops, and collisions differs, even when the maps
-show concentration in similar places.
+Most ZIPs with relatively high event shares lie near the center of the
+triangle, suggesting that their shares are similar across the three
+datasets. ZIP 94720 is a notable exception, with a higher relative
+concentration of discretionary stops.
+
+ZIPs 94608, 94609, and 94618 lie at the calls vertex because no stops or
+collisions were assigned to them. This does not necessarily mean that no
+such events occurred in these areas.
+
+Although the three event types are concentrated in similar parts of
+Berkeley, their relative concentration varies across individual ZIPs.
 
 ### Spatial Rank Alignment
 
-Finally, I compare the ordering of ZIPs instead of their relative composition.
-The slope charts connect descending ZIP-level event-share ranks. Rank 1 marks
-the largest share, tied shares receive average ranks, and darker lines identify
-absolute rank differences of at least two. Spearman $\rho$ summarizes rank
-agreement.
+Finally, I compare how ZIPs rank across the three datasets. The slope charts
+connect the rank of each ZIP between pairs of event types. Rank 1 corresponds
+to the highest event share, tied shares receive average ranks, and darker
+lines highlight differences of at least two ranks. Spearman's rank
+correlation ($\rho$) measures the agreement between each pair of rankings.
 
 ::: {.q7-figure}
-![Pairwise comparisons of descending ZIP-level event-share ranks. Ties receive average ranks, and darker lines identify absolute rank differences of at least two.](../../outputs/q7_zip-event-rank-alignment.png){#fig-q7-rank-alignment fig-alt="Three slope charts compare ZIP rankings between calls, stops, and collisions. The charts show strong overall alignment with selected rank differences." .lightbox}
+![Pairwise comparisons of ZIP-level event-share rankings. Tied shares receive average ranks, and darker lines highlight differences of at least two ranks.](../../outputs/q7_zip-event-rank-alignment.png){#fig-q7-rank-alignment fig-alt="Three slope charts compare ZIP rankings between calls, stops, and collisions. The charts show strong overall alignment with selected rank differences." .lightbox}
 :::
 
-Rank agreement is high for calls versus stops ($\rho = 0.85$), calls versus
-collisions ($\rho = 0.94$), and stops versus collisions ($\rho = 0.95$). ZIP
-94704 ranks first in every comparison. ZIP 94720 is a clear departure, ranking
-12th for calls, 6th for stops, and 9th for collisions. ZIP 94702 ranks fourth
-for calls but second for both stops and collisions.
+All three pairs show strong rank correlations: calls versus stops
+($\rho = 0.85$), calls versus collisions ($\rho = 0.94$), and stops versus
+collisions ($\rho = 0.95$). ZIP 94704 ranks first in all three datasets.
 
-Taken together, the slope charts quantify the broad spatial alignment suggested
-by the preceding figures. ZIPs generally occupy similar positions in the three
-rank orderings, but the departures show that this alignment is not uniform
-across Berkeley.
+Some ZIPs, however, show noticeable differences. ZIP 94720 ranks 12th for
+calls, 6th for stops, and 9th for collisions. ZIP 94702 ranks fourth for
+calls but second for both stops and collisions.
+
+These results support the patterns observed in the previous figures.
+ZIPs generally have similar rankings across the three datasets, although
+some rank considerably higher for certain event types.
 
 ### Conclusions and Limitations
 
-The three comparisons answer Q7 from complementary angles. Event shares place
-ZIP 94704 first in all three datasets, ternary profiles show that many of the
-remaining ZIPs are close to an equal-share pattern, and rank comparisons show
-strong pairwise agreement. At the same time, 94720's stop-heavy profile and
-its lower calls rank, together with 94702's higher stop and collision ranks,
-show where the three spatial patterns diverge.
+The three event types have broadly similar spatial distributions across
+Berkeley. ZIP 94704 is the main area of concentration in all three datasets,
+and the ZIP rankings are strongly correlated. However, the spatial patterns
+are not identical. ZIP 94720 has a relatively high concentration of
+discretionary stops, while ZIP 94702 ranks higher for stops and collisions
+than for calls.
 
-These are descriptive comparisons of administrative records. The datasets
-reflect different reporting and recording processes, calls use reported ZIP
-codes while stops and collisions use spatial assignment, and ZCTAs are only an
-approximation of USPS ZIP codes. The analysis is not standardized by
-population, traffic exposure, police deployment, or another risk denominator,
-so it does not estimate individual risk or identify causal relationships.
+Several limitations should be considered when interpreting these results.
+The three datasets reflect different reporting and recording processes.
+Calls are grouped by reported ZIP codes, while stops and collisions are
+assigned to ZCTAs based on their coordinates. ZCTAs also do not perfectly
+match USPS ZIP codes.
+
+In addition, the analysis does not account for differences in population,
+traffic exposure, or police deployment across ZIPs. The results therefore
+describe where recorded events are concentrated, rather than differences
+in individual risk or causal relationships between the three event types.
 
 ::: {.q7-end-links}
 [Back to overview](../../index.qmd)
