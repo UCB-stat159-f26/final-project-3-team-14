@@ -183,6 +183,31 @@ h3 {
   margin-bottom: 0.85rem;
 }
 
+.contribution-card,
+.reflection-card {
+  border: 1px solid #dce3e9;
+  padding: 1.2rem 1.25rem;
+}
+
+.contribution-card,
+.reflection-card {
+  border-top: 3px solid var(--cross-dataset);
+}
+
+.contribution-card h3,
+.reflection-card h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.18rem;
+}
+
+.contribution-card ul {
+  margin-bottom: 0;
+}
+
+.reflection-card > :last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 767px) {
   .dataset-grid,
   .finding-grid,

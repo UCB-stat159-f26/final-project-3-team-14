@@ -59,9 +59,29 @@ discretionary stops, and traffic collisions.
 
 ## Author Contributions
 
-Team-approved contributions will be added here. The complete record will also
-be available in the [Contributions and Reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb).
+The complete record is available in the [Contributions and Reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb).
+
+::: {.contribution-card .cross-dataset-member}
+### Joshua Ren
+
+- **Project infrastructure:** Set up the README, Conda environment, Makefile,
+  automated testing workflow, Binder access, Quarto website framework, and
+  GitHub Pages deployment.
+- **Data acquisition and exploration:** Built the data acquisition workflow
+  and conducted the initial exploratory data analysis.
+- **Cross-dataset analysis (Q7):** Completed the data processing, statistical
+  analysis, visualizations, and website page for the spatial comparison of
+  calls for service, discretionary stops, and traffic collisions.
+- **Main narrative:** Drafted the main narrative structure and completed its
+  Q7 section.
+:::
 
 ## Personal Reflections
 
-Individual reflections will be added here.
+::: {.reflection-card}
+### Joshua Ren
+
+One of the main challenges I faced in Q7 was comparing three datasets with different time coverage, spatial information, and recording methods. I initially thought that comparing their spatial distributions would be relatively straightforward, but preparing the data turned out to be more challenging than the analysis itself. Defining a common study period, handling different ZIP assignment methods, and normalizing event counts made me realize how much the interpretation of results depends on decisions made during data preparation. I also spent considerable time refining the ternary plot and rank-alignment charts. Through this process, I learned that a statistically meaningful visualization is not necessarily an easy one to understand.
+
+Working on the shared project infrastructure also made me think more carefully about how to organize a data science project. Setting up the shared environment, reusable functions, automated tests, Binder, and website deployment gave me practical experience in managing a collaborative data science workflow. If I were to start the project again, I would agree on shared data definitions and output conventions with my teammates earlier, before we began our individual analyses.
+:::
