@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: website/_site
+  render:
+    - index.qmd
+    - website/about.qmd
+    - website/analysis/calls-for-service.qmd
+    - website/analysis/police-stops.qmd
+    - website/analysis/traffic-collisions.qmd
+    - website/analysis/cross-dataset.qmd
+
+website:
+  title: "Berkeley Police Transparency"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - text: Analysis
+        menu:
+          - href: website/analysis/calls-for-service.qmd
+            text: Calls for Service
+          - href: website/analysis/police-stops.qmd
+            text: Police Stops
+          - href: website/analysis/traffic-collisions.qmd
+            text: Traffic Collisions
+          - href: website/analysis/cross-dataset.qmd
+            text: Cross-dataset Analysis
+      - href: website/about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/UCB-stat159-f26/final-project-3-team-14
+  page-footer:
+    center: "UC Berkeley · STAT 159/259 Final Project"
+
+format:
+  html:
+    theme: flatly
+    css: website/styles.css
+    toc: true
+    toc-depth: 2
+
+execute:
+  enabled: false

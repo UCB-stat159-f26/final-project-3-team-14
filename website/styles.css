@@ -1,0 +1,192 @@
+:root {
+  --calls: #3b7fba;
+  --stops: #d5892f;
+  --collisions: #2c8c7d;
+  --cross-dataset: #667b91;
+  --body-text: #303a44;
+  --navbar: #263d50;
+  --secondary-background: #f3f6f9;
+}
+
+body {
+  color: var(--body-text);
+  line-height: 1.65;
+}
+
+.navbar {
+  background-color: var(--navbar);
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #ffffff;
+}
+
+a {
+  color: #2f6f9f;
+}
+
+#title-block-header {
+  margin-bottom: 1.4rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--body-text);
+}
+
+.overview-meta {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0 0 0.5rem;
+  color: #5d6873;
+  font-size: 0.95rem;
+}
+
+.overview-actions {
+  margin: 0.75rem 0 1.6rem;
+}
+
+.overview-actions img {
+  vertical-align: text-bottom;
+}
+
+.dataset-grid,
+.finding-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.dataset-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dataset-item {
+  border: 1px solid #dce3e9;
+  border-top: 3px solid var(--navbar);
+  padding: 1.2rem 1.25rem;
+}
+
+.dataset-item h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.18rem;
+}
+
+.calls-dataset {
+  border-top-color: var(--calls);
+}
+
+.stops-dataset {
+  border-top-color: var(--stops);
+}
+
+.collisions-dataset {
+  border-top-color: var(--collisions);
+}
+
+.finding-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.finding-item {
+  border: 1px solid #dce3e9;
+  border-top: 3px solid var(--cross-dataset);
+  padding: 1.2rem 1.25rem;
+}
+
+.calls-finding {
+  border-top-color: var(--calls);
+}
+
+.stops-finding {
+  border-top-color: var(--stops);
+}
+
+.collisions-finding {
+  border-top-color: var(--collisions);
+}
+
+.finding-label {
+  color: #5d6873;
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.finding-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 8 / 5;
+  margin: 1.25rem 0 1rem;
+  overflow: hidden;
+}
+
+.finding-image p {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.finding-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.team-member {
+  border: 1px solid #dce3e9;
+  border-top: 3px solid var(--cross-dataset);
+  padding: 1.2rem 1.25rem;
+}
+
+.team-member h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.calls-member {
+  border-top-color: var(--calls);
+}
+
+.stops-member {
+  border-top-color: var(--stops);
+}
+
+.collisions-member {
+  border-top-color: var(--collisions);
+}
+
+.member-focus {
+  margin: 0.4rem 0 0.9rem;
+  color: #5d6873;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.team-member p {
+  margin-bottom: 0.85rem;
+}
+
+@media (max-width: 767px) {
+  .dataset-grid,
+  .finding-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}

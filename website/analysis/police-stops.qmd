@@ -1,0 +1,9 @@
+---
+title: "Police Stops"
+---
+
+[View the Q3 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/03_stop-activity-by-time.ipynb)
+
+[View the Q4 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/04_stop-arrests-and-citations.ipynb)
+
+Analysis in progress.
