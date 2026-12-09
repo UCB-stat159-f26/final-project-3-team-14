@@ -57,10 +57,6 @@ The analysis distinguishes collision frequency from injury proportion
 and considers statistical uncertainty when comparing locations and
 time periods.
 
-[View the Q5 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb)
-
-[View the Q6 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)
-
 ## Q5: Collision Hotspots and Injury
 
 **Research Question:** Do collision hotspots also have the highest
@@ -119,6 +115,9 @@ inconsistent coordinates, but remain in the non-spatial analysis.
 We use Spearman rank correlation to evaluate the relationship
 between collision frequency and injury proportion across the
 81 eligible locations.
+
+The hotspot comparison includes the ten highest-ranked locations
+under each measure, retaining all ties at the ranking cutoff.
 
 | Measure | Result |
 |:--------|-------:|
@@ -275,3 +274,83 @@ safety patterns.
 :::
 
 [Explore the complete Q6 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)
+
+## Discussion and Limitations
+
+### Overall Findings
+
+The spatial and temporal analyses reveal that collision frequency
+and injury proportion capture different aspects of traffic safety
+in Berkeley.
+
+| Analysis Level | Spearman Correlation | p-value |
+|:---------------|---------------------:|--------:|
+| Accident location | -0.0416 | 0.7125 |
+| Hour of day | 0.6656 | 0.0005 |
+| Day of week | 0.7143 | 0.0713 |
+| Hour and day combined | 0.1586 | 0.0823 |
+
+At the spatial level, locations with frequent collisions do not
+necessarily have the highest injury proportions.
+
+At the temporal level, collision frequency and injury proportion
+show a positive association across hours of the day. However,
+this relationship becomes considerably weaker when examined
+at a finer temporal scale.
+
+Together, these findings suggest that the relationship between
+collision frequency and injury proportion depends on how the
+data are grouped.
+
+### Implications for Traffic Safety
+
+Collision counts help identify locations and time periods with
+frequent reported collisions, while injury proportions provide
+additional information about the outcomes of those collisions.
+
+Considering both measures may help identify different priorities
+for further traffic safety investigation. Neither measure alone
+provides a complete assessment of traffic safety.
+
+### Limitations
+
+- **Small sample sizes:** Injury proportions based on relatively
+  few collisions are subject to substantial uncertainty.
+
+- **Sample size thresholds:** The results are sensitive to the
+  minimum number of collisions required for each location or
+  temporal group.
+
+- **Spatial accuracy:** Some reported accident locations have
+  inconsistent coordinates, limiting the precision of spatial
+  comparisons.
+
+- **Data reporting:** No collisions were recorded during the
+  midnight hour in the study dataset, which may reflect
+  limitations in data collection or reporting.
+
+- **Temporal aggregation:** The estimated associations vary
+  across temporal scales. Temporal groups may not be
+  statistically independent, so correlation p-values should
+  be interpreted cautiously.
+
+- **Traffic exposure:** Traffic volume and road-user exposure
+  data are unavailable. Collision counts and injury proportions
+  should not be interpreted as collision risk per road user.
+
+- **Causal interpretation:** The analysis describes observed
+  associations and does not establish causal relationships.
+
+### Reproducibility
+
+All results and figures presented on this page are generated
+from the original analysis notebooks using the fixed BPD
+collision data snapshot.
+
+The complete methodology, Python code, processed datasets,
+and statistical results are available in the project repository.
+
+- [Q5: Collision Hotspots and Injury](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb)
+- [Q6: Temporal Patterns of Collisions and Injury](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)
+- [Processed datasets](https://github.com/UCB-stat159-f26/final-project-3-team-14/tree/main/data/processed)
+- [Reusable collision analysis functions](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/scripts/collision_analysis.py)
