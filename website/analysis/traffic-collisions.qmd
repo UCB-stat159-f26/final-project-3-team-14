@@ -148,3 +148,130 @@ together.
 :::
 
 [Explore the complete Q5 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb)
+
+## Q6: Temporal Patterns of Collisions and Injury
+
+**Research Question:** Do periods with more traffic collisions
+also have higher injury proportions?
+
+While Q5 examines spatial differences across accident locations,
+Q6 investigates how collision frequency and injury proportions
+vary across different time periods.
+
+The analysis uses the same collision records and injury
+classification as Q5, focusing on the local hour of day and
+day of week.
+
+### Hourly Patterns
+
+Collision frequency is generally higher during daytime and
+afternoon hours, reaching its peak at 17:00 with 155
+reported collisions.
+
+However, the highest observed injury proportion occurs at
+08:00 (72.83%), compared with 72.26% at 17:00.
+
+![Hourly collision frequency and injury proportions with 95% Wilson confidence intervals.](../../outputs/q6_hourly-patterns.png){#fig-q6-hourly width="100%"}
+
+The confidence intervals for these two hours overlap substantially.
+Early morning hours generally have fewer reported collisions
+and greater statistical uncertainty.
+
+No collisions were recorded during the midnight hour
+(00:00–00:59). Its injury proportion is therefore undefined
+rather than zero.
+
+### Day-of-Week Patterns
+
+Friday has the highest number of reported collisions (301),
+while Sunday has the lowest (158).
+
+Friday also has the highest observed injury proportion
+(66.78%), while Saturday has the lowest (61.19%).
+
+![Collision frequency and injury proportions by day of week.](../../outputs/q6_day-of-week-patterns.png){#fig-q6-weekday width="100%"}
+
+Although collision frequency varies considerably across the week,
+injury proportions remain relatively stable, ranging from
+61.19% to 66.78%.
+
+The confidence intervals overlap substantially across all
+seven days.
+
+### Combined Hourly and Day-of-Week Patterns
+
+To examine more specific temporal patterns, we combine hour
+of day and day of week into 168 temporal groups.
+
+All groups are included in the collision frequency heatmap.
+For the injury proportion heatmap, we retain only groups with
+at least five collisions with known injury status.
+
+This minimum sample size requirement retains 121 temporal
+groups.
+
+![Combined hourly and day-of-week patterns of collision frequency and injury proportions.](../../outputs/q6_temporal-heatmaps.png){#fig-q6-heatmaps width="100%"}
+
+Thursday and Friday at 17:00 have the highest collision
+frequency, with 32 reported collisions each.
+
+Among eligible temporal groups, Saturday at 18:00 has the
+highest observed injury proportion (92.86%), although this
+estimate is based on only 14 collisions.
+
+The heatmaps show that periods with frequent collisions
+do not necessarily have the highest injury proportions.
+
+### Statistical Results
+
+We use Spearman rank correlation to examine the relationship
+between collision frequency and injury proportion at three
+different temporal scales.
+
+| Temporal Scale | Groups | Spearman Correlation | p-value |
+|:---------------|-------:|---------------------:|--------:|
+| Hour of day | 23 | 0.6656 | 0.0005 |
+| Day of week | 7 | 0.7143 | 0.0713 |
+| Hour and day combined | 121 | 0.1586 | 0.0823 |
+
+The hourly analysis shows a positive association between
+collision frequency and injury proportion.
+
+The day-of-week correlation is also positive, although the
+statistical evidence is limited by the small number of groups.
+
+When hour of day and day of week are combined, the association
+becomes substantially weaker.
+
+### Robustness Check
+
+We repeat the combined temporal correlation analysis using
+different minimum sample size requirements.
+
+| Minimum Collisions | Eligible Groups | Spearman Correlation | p-value |
+|-------------------:|----------------:|---------------------:|--------:|
+| 1 | 154 | 0.2090 | 0.0093 |
+| 5 | 121 | 0.1586 | 0.0823 |
+| 10 | 79 | 0.2518 | 0.0252 |
+
+The correlations remain weakly positive across all three
+thresholds. However, their magnitude and statistical
+significance vary with the minimum sample size requirement.
+
+These results suggest that the relationship between collision
+frequency and injury proportion depends on the temporal
+aggregation scale and the selection of temporal groups.
+
+::: {.callout-note}
+## Key Finding
+
+Periods with more reported collisions tend to have higher
+injury proportions at the hourly level, but this relationship
+becomes weaker at a finer temporal scale.
+
+Collision frequency and injury proportion should therefore
+be considered together when examining temporal traffic
+safety patterns.
+:::
+
+[Explore the complete Q6 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)
