@@ -1,8 +1,19 @@
 ---
 title: "Traffic Collisions"
 subtitle: "Spatial and Temporal Patterns of Collision Frequency and Injury"
-author: "Zhecen Zhou"
+toc: true
+toc-depth: 3
+format:
+  html:
+    css: traffic-collisions.css
+    lightbox: true
 ---
+
+::: {.collision-meta}
+<div>**Author:** Zhecen Zhou</div>
+<div>**Study period:** January 1, 2024 – December 31, 2025</div>
+<div>**Analysis notebooks:** [Q5](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb) · [Q6](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)</div>
+:::
 
 ## Introduction
 
@@ -57,10 +68,11 @@ The analysis distinguishes collision frequency from injury proportion
 and considers statistical uncertainty when comparing locations and
 time periods.
 
-## Q5: Collision Hotspots and Injury
+## Q5. Collision Hotspots and Injury
 
-**Research Question:** Do collision hotspots also have the highest
-injury proportions?
+::: {.callout-note .collision-question appearance="simple" icon=false title="Research question"}
+Do collision hotspots also have the highest injury proportions?
+:::
 
 Collision frequency identifies locations where collisions are frequently
 reported, while injury proportion describes the share of collisions
@@ -76,7 +88,9 @@ and Haste Street and Shattuck Avenue (17).
 Several of the most frequently reported collision locations are
 along Ashby Avenue.
 
-![Locations with the highest reported collision counts in Berkeley, 2024–2025.](../../outputs/q5_top-collision-locations.png){#fig-q5-frequency width="100%"}
+::: {.collision-figure}
+![Locations with the highest reported collision counts in Berkeley, 2024–2025.](../../outputs/q5_top-collision-locations.png){#fig-q5-frequency fig-alt="Bar chart showing locations with the highest reported collision counts in Berkeley." .lightbox}
+:::
 
 ### Injury Proportion by Location
 
@@ -89,7 +103,9 @@ comparison to locations with at least five collisions with known
 injury status. This retains 81 locations covering 633 reported
 collisions.
 
-![Locations with the highest observed injury proportions and 95% Wilson confidence intervals.](../../outputs/q5_injury-proportions.png){#fig-q5-injury width="100%"}
+::: {.collision-figure}
+![Locations with the highest observed injury proportions and 95% Wilson confidence intervals.](../../outputs/q5_injury-proportions.png){#fig-q5-injury fig-alt="Observed injury proportions and Wilson confidence intervals across eligible collision locations." .lightbox}
+:::
 
 Ten eligible locations have an observed injury proportion of 100%.
 However, these estimates are based on only five to nine collisions.
@@ -100,7 +116,9 @@ alongside collision counts.
 
 ### Spatial Comparison
 
-![Spatial comparison of collision frequency and injury proportions across Berkeley.](../../outputs/q5_spatial-comparison.png){#fig-q5-spatial width="100%"}
+::: {.collision-figure}
+![Spatial comparison of collision frequency and injury proportions across Berkeley.](../../outputs/q5_spatial-comparison.png){#fig-q5-spatial fig-alt="Two maps comparing the spatial distributions of collision frequency and injury proportions." .lightbox}
+:::
 
 Locations with frequent collisions and locations with high injury
 proportions do not always follow the same spatial pattern.
@@ -148,10 +166,11 @@ together.
 
 [Explore the complete Q5 analysis notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/05_collision-hotspots-and-injury.ipynb)
 
-## Q6: Temporal Patterns of Collisions and Injury
+## Q6. Temporal Patterns of Collisions and Injury
 
-**Research Question:** Do periods with more traffic collisions
-also have higher injury proportions?
+::: {.callout-note .collision-question appearance="simple" icon=false title="Research question"}
+Do periods with more traffic collisions also have higher injury proportions?
+:::
 
 While Q5 examines spatial differences across accident locations,
 Q6 investigates how collision frequency and injury proportions
@@ -170,7 +189,9 @@ reported collisions.
 However, the highest observed injury proportion occurs at
 08:00 (72.83%), compared with 72.26% at 17:00.
 
-![Hourly collision frequency and injury proportions with 95% Wilson confidence intervals.](../../outputs/q6_hourly-patterns.png){#fig-q6-hourly width="100%"}
+::: {.collision-figure}
+![Hourly collision frequency and injury proportions with 95% Wilson confidence intervals.](../../outputs/q6_hourly-patterns.png){#fig-q6-hourly fig-alt="Hourly collision counts and injury proportions with confidence intervals across the 24 hours of the day." .lightbox}
+:::
 
 The confidence intervals for these two hours overlap substantially.
 Early morning hours generally have fewer reported collisions
@@ -188,7 +209,9 @@ while Sunday has the lowest (158).
 Friday also has the highest observed injury proportion
 (66.78%), while Saturday has the lowest (61.19%).
 
-![Collision frequency and injury proportions by day of week.](../../outputs/q6_day-of-week-patterns.png){#fig-q6-weekday width="100%"}
+::: {.collision-figure}
+![Collision frequency and injury proportions by day of week.](../../outputs/q6_day-of-week-patterns.png){#fig-q6-weekday fig-alt="Collision counts and injury proportions across the seven days of the week." .lightbox}
+:::
 
 Although collision frequency varies considerably across the week,
 injury proportions remain relatively stable, ranging from
@@ -209,7 +232,9 @@ at least five collisions with known injury status.
 This minimum sample size requirement retains 121 temporal
 groups.
 
-![Combined hourly and day-of-week patterns of collision frequency and injury proportions.](../../outputs/q6_temporal-heatmaps.png){#fig-q6-heatmaps width="100%"}
+::: {.collision-figure}
+![Combined hourly and day-of-week patterns of collision frequency and injury proportions.](../../outputs/q6_temporal-heatmaps.png){#fig-q6-heatmaps fig-alt="Paired heatmaps comparing collision frequency and injury proportions by hour of day and day of week." .lightbox}
+:::
 
 Thursday and Friday at 17:00 have the highest collision
 frequency, with 32 reported collisions each.
@@ -354,3 +379,7 @@ and statistical results are available in the project repository.
 - [Q6: Temporal Patterns of Collisions and Injury](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/06_collision-temporal-patterns.ipynb)
 - [Processed datasets](https://github.com/UCB-stat159-f26/final-project-3-team-14/tree/main/data/processed)
 - [Reusable collision analysis functions](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/scripts/collision_analysis.py)
+
+::: {.collision-end-links}
+[Back to overview](../../index.qmd)
+:::
