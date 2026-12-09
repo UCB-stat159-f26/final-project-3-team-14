@@ -53,20 +53,29 @@ tests, and generated outputs to support a clear and reproducible workflow.
 
 ```text
 final-project-3-team-14/
-├── .gitignore                # Files excluded from version control
-├── README.md                 # Project overview and reproduction guide
-├── LICENSE                   # License for project source code
-├── Makefile                  # Workflow automation
-├── environment.yml           # Conda environment specification
-├── ai-documentation.txt      # Required AI-use documentation
-├── instructions.md           # Assignment requirements
+├── .github/
+│   └── workflows/            # Automated tests and website deployment
 ├── data/
 │   ├── raw/                  # Downloaded, unmodified BPD CSV files
-│   └── processed/            # Generated analysis data
-├── notebooks/                # Numbered data, analysis, and narrative notebooks
-├── scripts/                  # Reusable Python code
-├── tests/                    # Tests for reusable Python code
-└── outputs/                  # Generated figures and tables
+│   └── processed/            # Analysis-ready spatial and collision data
+├── notebooks/                # Numbered notebooks for data acquisition, Q1–Q7, and narrative
+├── outputs/                  # Generated collision and cross-dataset figures
+├── scripts/                  # Download, dataset-specific, and cross-dataset functions
+├── tests/                    # Tests for reusable Python functions
+├── website/
+│   ├── analysis/             # Dataset and cross-dataset analysis pages
+│   ├── _overview.qmd         # Website landing page
+│   ├── about.qmd             # Team and contribution page
+│   └── styles.css            # Shared website styling
+├── .gitignore                # Files excluded from version control
+├── _quarto.yml               # Quarto website configuration
+├── ai-documentation.txt      # Required AI-use documentation
+├── environment.yml           # Conda environment specification
+├── index.qmd                 # Website entry point
+├── instructions.md           # Assignment requirements
+├── LICENSE                   # License for project source code
+├── Makefile                  # Workflow automation
+└── README.md                 # Project overview and reproduction guide
 ```
 
 ## Reproducibility
