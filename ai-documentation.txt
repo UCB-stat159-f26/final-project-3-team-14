@@ -337,3 +337,60 @@ How do the spatial distributions of the three event types compare?
 
 ### Definitions and Assumptions
 ```
+
+Conversation 12
+
+User: Chengjing Yang
+AI tool: ChatGPT
+Topic: R function design for Q3 and Q4
+
+User prompt:
+How should I organize the R functions for my two research questions?
+One question examines when discretionary stops are most frequent.
+The other asks whether busier periods have higher arrest and citation rates.
+
+AI response:
+Use a shared function to read and clean the stop records. For Q3, count
+records for each day-of-week and hour-of-day combination. For Q4,
+summarize the same time slots using total stop counts and outcome rates.
+Use all stop records to measure stop volume and only records with a
+reported outcome to calculate the two rates. The original response also
+included example R implementations and tests.
+
+
+Conversation 13
+
+User: Chengjing Yang
+AI tool: ChatGPT
+Topic: Debugging the stop-time parser
+
+User prompt:
+My function tests passed, but the real CSV produced zero stop counts
+and the correlation calculation failed. How can I find the problem?
+
+AI response:
+Check how many rows remain after each filtering step and compare the
+raw time values with the format expected by the parser. The real CSV
+stored hours and minutes, while the test data included seconds.
+Align the parser and test data with the real CSV format, then rerun
+the tests and the analysis. The original response also included
+diagnostic commands and a revised parsing line.
+
+
+Conversation 14
+
+User: Chengjing Yang
+AI tool: ChatGPT
+Topic: Interpreting the Q4 figures in the main narrative
+
+User prompt:
+How can I use the scatterplots to directly answer whether periods 
+with more discretionary stops have higher arrest and citation rates?
+
+AI response :
+Start with a visible example from both plots. The busiest time slot had
+146 stop records, with a citation rate of about 84% and an arrest rate
+below 1%. Then use the Spearman correlations across time slots to
+describe the overall pattern. The association was stronger for
+citation rates (0.538) and weaker for arrest rates (0.187).
+The original response also proposed wording for the report.
