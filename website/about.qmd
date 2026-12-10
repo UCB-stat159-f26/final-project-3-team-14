@@ -61,6 +61,28 @@ discretionary stops, and traffic collisions.
 
 The complete record is available in the [Contributions and Reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb).
 
+::: {.contribution-card .collisions-member}
+### Zhecen Zhou
+
+- **Traffic collision analysis (Q5–Q6):** Completed the spatial
+  and temporal analyses of collision frequency and injury
+  proportions, including data preparation, statistical analysis,
+  confidence intervals, and robustness checks.
+- **Reusable functions and testing:** Developed three reusable
+  collision analysis functions and their corresponding unit tests.
+  Contributed to debugging the testing workflow and verifying
+  the reproducibility of the analysis.
+- **Data visualization:** Created six figures covering collision
+  hotspots, injury proportions, spatial distributions, and
+  temporal patterns. Saved intermediate results as processed
+  datasets for subsequent use.
+- **Website development:** Completed the Traffic Collisions
+  webpage and refined its presentation to maintain consistency
+  with the shared website design.
+- **Main narrative:** Completed the Q5 and Q6 sections, including
+  methodology, figures, statistical findings, and interpretations.
+:::
+
 ::: {.contribution-card .cross-dataset-member}
 ### Joshua Ren
 
@@ -77,6 +99,40 @@ The complete record is available in the [Contributions and Reflections notebook]
 :::
 
 ## Personal Reflections
+
+::: {.reflection-card}
+### Zhecen Zhou
+
+When I started the collision analysis, I expected locations with
+more reported collisions to also have higher injury proportions.
+However, the results from Q5 showed that these two measures were
+not necessarily related. Q6 also surprised me because the
+relationship changed considerably depending on how I grouped
+the data by time. This made me realize that seemingly simple
+statistical questions can produce different answers depending
+on the level of aggregation.
+
+One of the more challenging parts was dealing with small sample
+sizes and injury classifications. Some locations had an observed
+injury proportion of 100%, but only a few recorded collisions.
+I learned that reporting a proportion without its sample size
+and uncertainty can be misleading. Using Wilson confidence
+intervals and testing different sample size thresholds helped
+me develop a more careful interpretation of the results.
+
+This project also changed how I approach coding and collaboration.
+In previous projects, I mainly focused on getting my analysis to
+work. Here, I had to consider whether someone else could reproduce
+my results, understand my code, and use my outputs without
+rerunning the entire analysis. Writing reusable functions, adding
+unit tests, resolving merge conflicts, and building the website
+gave me practical experience beyond statistical analysis itself.
+
+If I were to start this project again, I would establish data
+definitions, function interfaces, and output naming conventions
+earlier. This would reduce unnecessary revisions and make the
+final integration more efficient.
+:::
 
 ::: {.reflection-card}
 ### Joshua Ren

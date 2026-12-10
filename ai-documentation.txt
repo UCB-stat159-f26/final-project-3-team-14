@@ -338,6 +338,143 @@ How do the spatial distributions of the three event types compare?
 ### Definitions and Assumptions
 ```
 
+Conversation 12
+
+User: Chengjing Yang
+AI tool: ChatGPT
+Topic: R function design for Q3 and Q4
+
+User prompt:
+How should I organize the R functions for my two research questions?
+One question examines when discretionary stops are most frequent.
+The other asks whether busier periods have higher arrest and citation rates.
+
+AI response:
+Use a shared function to read and clean the stop records. For Q3, count
+records for each day-of-week and hour-of-day combination. For Q4,
+summarize the same time slots using total stop counts and outcome rates.
+Use all stop records to measure stop volume and only records with a
+reported outcome to calculate the two rates. The original response also
+included example R implementations and tests.
+
+Conversation 13
+
+User: Chengjing Yang
+AI tool: ChatGPT
+Topic: Debugging the stop-time parser
+
+User prompt:
+My function tests passed, but the real CSV produced zero stop counts
+and the correlation calculation failed. How can I find the problem?
+
+AI response:
+Check how many rows remain after each filtering step and compare the
+raw time values with the format expected by the parser. The real CSV
+stored hours and minutes, while the test data included seconds.
+Align the parser and test data with the real CSV format, then rerun
+the tests and the analysis. The original response also included
+diagnostic commands and a revised parsing line.
+
+Conversation 14
+
+User: Chengjing Yang
+AI tool: ChatGPT
+Topic: Interpreting the Q4 figures in the main narrative
+
+User prompt:
+How can I use the scatterplots to directly answer whether periods 
+with more discretionary stops have higher arrest and citation rates?
+
+AI response :
+Start with a visible example from both plots. The busiest time slot had
+146 stop records, with a citation rate of about 84% and an arrest rate
+below 1%. Then use the Spearman correlations across time slots to
+describe the overall pattern. The association was stronger for
+citation rates (0.538) and weaker for arrest rates (0.187).
+The original response also proposed wording for the report.
+
+Conversation 15
+
+User: Zhecen Zhou
+AI tool: OpenAI ChatGPT
+Model: GPT-6.2 High
+
+User prompt (summarized):
+How can I make the Traffic Collisions webpage consistent with the
+Cross-dataset Analysis page while preserving my existing introduction,
+data overview, research questions, and statistical findings?
+
+AI response (summarized):
+Keep the existing analytical content and use page-specific CSS to
+standardize the visual presentation. Add compact author metadata,
+research question callouts, consistent figure widths, and navigation
+links. Reuse the project's existing color variables instead of
+introducing a separate color scheme.
+
+For example:
+
+```css
+.collision-figure {
+  max-width: 56rem;
+  margin: 1.5rem auto 2rem;
+}
+
+.collision-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+```
+
+Conversation 16
+
+User: Zhecen Zhou
+AI tool: OpenAI ChatGPT
+Model: GPT-6.2 High
+
+User prompt (summarized):
+How should I format the six existing Q5 and Q6 figures in Quarto
+so that they have consistent widths and can be enlarged by readers?
+
+AI response (summarized):
+Enable the Quarto lightbox feature and wrap each existing image
+in a figure container. Preserve the original image paths, figure
+identifiers, and captions while adding descriptive alternative text.
+
+For example:
+
+```markdown
+::: {.collision-figure}
+![Figure caption](../../outputs/q5_top-collision-locations.png){#fig-q5-frequency fig-alt="Bar chart showing locations with the highest reported collision counts in Berkeley." .lightbox}
+:::
+```
+
+Apply the same structure to the remaining five figures without
+modifying the original image files or rerunning the analysis.
+
+Conversation 17
+
+User: Zhecen Zhou
+AI tool: OpenAI ChatGPT
+Model: GPT-6.2 High
+
+User prompt (summarized):
+How can I present my individual contributions and personal
+reflection clearly and maintain consistency between the
+contributions notebook and the project website?
+
+AI response (summarized):
+Organize the contributions by analysis, reusable functions,
+testing, visualization, and website development. Connect the
+personal reflection to challenges encountered during the project,
+including small sample sizes, statistical uncertainty,
+reproducibility, and collaborative workflows.
+
+AI assistance focused on organizing the content, suggesting
+wording, and maintaining consistency across the notebook and
+website. The underlying contributions and project experiences
+are based on the author's own work.
+
 Yushi Han — Calls for Service (Q1 and Q2)
 
 I used ChatGPT to help develop the analysis and write-up. It suggested priority groupings and drafted Python code for the daily summaries, correlation check, and disposition heatmap. It helped me troubleshoot JupyterLab and Quarto errors, draft and revise the website and main narrative text, and prepare my contribution and reflection entries. It also guided me through staging and committing changes in Git.
