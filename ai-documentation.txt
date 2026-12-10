@@ -474,3 +474,9 @@ AI assistance focused on organizing the content, suggesting
 wording, and maintaining consistency across the notebook and
 website. The underlying contributions and project experiences
 are based on the author's own work.
+
+Yushi Han — Calls for Service (Q1 and Q2)
+
+I used ChatGPT to help develop the analysis and write-up. It suggested priority groupings and drafted Python code for the daily summaries, correlation check, and disposition heatmap. It helped me troubleshoot JupyterLab and Quarto errors, draft and revise the website and main narrative text, and prepare my contribution and reflection entries. It also guided me through staging and committing changes in Git.
+
+I ran the code locally in JupyterLab and checked the record counts, group sizes, correlation values, and figures against the notebook outputs. I rendered the Calls for Service page locally with Quarto and checked the reported values against the analysis results.
