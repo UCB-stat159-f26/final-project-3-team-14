@@ -215,3 +215,30 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Author contributions and personal reflections */
+
+.contribution-card,
+.reflection-card {
+  margin-bottom: 1.25rem;
+}
+
+.contribution-card.calls-member,
+.reflection-card.calls-member {
+  border-top-color: var(--calls);
+}
+
+.contribution-card.stops-member,
+.reflection-card.stops-member {
+  border-top-color: var(--stops);
+}
+
+.contribution-card.collisions-member,
+.reflection-card.collisions-member {
+  border-top-color: var(--collisions);
+}
+
+.contribution-card.cross-dataset-member,
+.reflection-card.cross-dataset-member {
+  border-top-color: var(--cross-dataset);
+}
