@@ -8,18 +8,37 @@ title: "Calls for Service"
 
 We analyzed Berkeley calls-for-service records from January 2021 through December 1, 2026. Our analysis examines how the high-priority share varies with daily call volume and how recorded dispositions vary across call types and priority groups.
 
-## Q1 — Daily call volume and priority
+## Q1. Daily Call Volume and Priority
 
-Across 2,161 days, higher daily call volume was associated with a lower share of high-priority calls among classifiable incidents (Pearson r = -0.348). Excluding the first and last dates gave a similar result (r = -0.337). The last date had only 10 recorded incidents.
+::: {.callout-note title="Research question"}
+Do periods with more calls for service also have higher proportions of high-priority incidents?
+:::
+
+### Definitions and Assumptions
 
 We grouped Levels 1, 1F, and 2 as high priority and Levels 3, 4, 5, 6, and 9 as lower priority. The daily volume includes all preprocessed incidents. The high-priority share uses only incidents that fall into one of those two groups.
 
+### Results
+
+Across 2,161 days, higher daily call volume was associated with a lower share of high-priority calls among classifiable incidents (Pearson r = -0.348). Excluding the first and last dates gave a similar result (r = -0.337). The last date had only 10 recorded incidents.
+
 ![Daily call volume and the share of classifiable calls assigned high priority. Each point represents one day.](../../outputs/q1_calls_daily_priority.png){#fig-q1-call-volume fig-alt="Scatterplot showing a negative association between daily call volume and high-priority share." .lightbox}
 
-## Q2 — Recorded dispositions
+## Q2. Recorded Dispositions
+
+::: {.callout-note title="Research question"}
+How do call outcomes vary across incident types and priority levels?
+:::
+
+### Results
 
 Among audible alarms, `Building Secure and Tight` appeared in about 53% of lower-priority incidents and 15% of high-priority incidents. Among disturbance calls, `Mental Health` appeared in about 13% of high-priority incidents and 6% of lower-priority incidents.
 
 Percentages use incidents with a recorded disposition in each call-type and priority group. An incident can carry multiple labels, so percentages in a row can sum to more than 100%. Grey rows indicate groups with fewer than 100 incidents. Among the six call types shown, only audible alarms and disturbance calls met that threshold in both priority groups.
 
 ![Six common disposition labels by call type and priority group. Each cell shows the percentage of incidents carrying that label.](../../outputs/q2_call_disposition_rates.png){#fig-q2-disposition-rates fig-alt="Heatmap comparing recorded disposition labels by call type and priority, with small groups shaded grey." .lightbox}
+
+::: {.callout-note title="Key findings"}
+- **Q1.** Busier days tended to have a lower share of high-priority calls among incidents with classifiable priorities.
+- **Q2.** Recorded dispositions differed across call types and priority groups. The clearest within-type comparisons were for audible alarms and disturbance calls.
+:::
