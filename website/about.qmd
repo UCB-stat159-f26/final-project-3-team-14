@@ -84,6 +84,15 @@ The complete record is available in the [Contributions and Reflections notebook]
 :::
 
 ::: {.contribution-card .cross-dataset-member}
+### Yushi Han
+
+- **Data preparation and exploration:** Used the team’s shared preprocessing workflow to prepare Berkeley calls-for-service records and inspect date coverage, priority codes, and disposition labels.
+- **Call volume and priority (Q1):** Calculated daily call totals and the share of classifiable calls assigned high priority. Created a scatterplot and checked whether excluding the first and last dates changed the correlation.
+- **Call outcomes (Q2):** Compared recorded disposition rates across call types and priority groups. Accounted for incidents with multiple labels, displayed group sizes alongside the heatmap, and shaded groups with fewer than 100 incidents.
+- **Website and main narrative:** Saved the figures and summary tables for both analyses, completed the Calls for Service webpage, and added the Q1 and Q2 findings to the main narrative.
+:::
+
+::: {.contribution-card .cross-dataset-member}
 ### Joshua Ren
 
 - **Project infrastructure:** Set up the README, Conda environment, Makefile,
@@ -132,6 +141,14 @@ If I were to start this project again, I would establish data
 definitions, function interfaces, and output naming conventions
 earlier. This would reduce unnecessary revisions and make the
 final integration more efficient.
+:::
+
+::: {.reflection-card}
+### Yushi Han
+
+In Q1, the value “Level” made me reconsider what counted as missing. The priority column had no blank entries after trimming whitespace, yet 9,585 records contained “Level” without a specific code. That distinction mattered because I used all preprocessed incidents to measure daily call volume and only incidents with classifiable priorities to calculate the high-priority share. I also checked the last date in the snapshot, which had just 10 recorded incidents. Excluding the first and last dates changed the correlation from −0.348 to −0.337, so the negative association held in that check.
+
+In Q2, the welfare-check comparison showed me how much a denominator can matter in a visualization. There were 17,405 high-priority welfare checks and 11 in the lower-priority group. In the smaller group, a single incident changes a disposition rate by about nine percentage points. I kept those rates in the exported table and shaded small groups in the heatmap. If I did the project again, I would inspect the category labels and group sizes before deciding which comparisons to emphasize.
 :::
 
 ::: {.reflection-card}
