@@ -1,3 +1,17 @@
+---
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
 <div class="overview-meta">
 <div><strong>Authors:</strong> Yushi Han, Chengjing Yang, Zhecen Zhou, and Joshua Ren</div>
 <div><strong>Affiliation:</strong> University of California, Berkeley</div>
@@ -80,6 +94,10 @@ how reported events are resolved.
 The stops analyses examine when discretionary stops occur and how arrest and
 citation outcomes vary. Reading the two questions together distinguishes stop
 activity from the outcomes observed within that activity.
+
+::: {.finding-image}
+![](outputs/discretionary_stop_heatmap.png){fig-alt="Heatmap of discretionary stop records by day of week and hour of day."}
+:::
 
 [Explore police stops](website/analysis/police-stops.qmd)
 :::
