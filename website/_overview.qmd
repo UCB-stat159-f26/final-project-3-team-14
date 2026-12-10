@@ -71,6 +71,10 @@ The calls analyses connect incident demand, priority, and disposition. They
 separate changes in call volume from the incident-specific patterns that shape
 how reported events are resolved.
 
+::: {.finding-image}
+![](outputs/q1_calls_daily_priority.png){fig-alt="Scatterplot showing the relationship between daily call volume and high-priority share in Berkeley."}
+:::
+
 [Explore calls for service](website/analysis/calls-for-service.qmd)
 :::
 
