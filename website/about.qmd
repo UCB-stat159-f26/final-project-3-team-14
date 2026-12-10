@@ -83,7 +83,7 @@ The complete record is available in the [Contributions and Reflections notebook]
   methodology, figures, statistical findings, and interpretations.
 :::
 
-::: {.contribution-card .cross-dataset-member}
+::: {.contribution-card .calls-member}
 ### Yushi Han
 
 - **Data preparation and exploration:** Used the team’s shared preprocessing workflow to prepare Berkeley calls-for-service records and inspect date coverage, priority codes, and disposition labels.
