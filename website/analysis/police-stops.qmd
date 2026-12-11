@@ -11,7 +11,7 @@ format:
 
 ::: {.stops-meta}
 <div>**Author:** Chengjing Yang</div>
-<div>**Analysis date:** December 9, 2026</div>
+<div>**Study period:** January 1, 2024 – May 26, 2026</div>
 <div>**Analysis notebooks:** [Q3](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/03_stop-activity-by-time.ipynb) · [Q4](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/04_stop-arrests-and-citations.ipynb)</div>
 :::
 
@@ -88,7 +88,7 @@ Each point represents one day–hour slot pooled across the study period. The ho
 :::
 
 ::: {.stops-figure}
-![Citation rate by discretionary stop volume.](../../outputs/discretionary_stop_citation_rate.png){#fig-q4-arrest-rate .lightbox}
+![Citation rate by discretionary stop volume.](../../outputs/discretionary_stop_citation_rate.png){#fig-q4-citation-rate .lightbox}
 :::
 
 ### Findings
