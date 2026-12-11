@@ -7,7 +7,7 @@
 .collision-question {
   margin: 1.25rem 0 2rem;
   border: 1px solid #dce3e9;
-  border-left: 4px solid var(--collisions);
+  border-left: 4px solid var(--collisions) !important;
   background: var(--secondary-background);
 }
 
