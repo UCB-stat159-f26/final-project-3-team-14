@@ -37,7 +37,7 @@ We use Berkeley Police Department stop records. For Q3 and Q4, we define discret
 
 ![Discretionary stop records by day of week and hour of day. Lighter tiles indicate higher counts.](../../outputs/discretionary_stop_heatmap.png)
 
-Each tile combines records from the same day of the week and hour across the study period. Counts were generally low in the early morning, and all five of the busiest slots fell on Wednesdays. Wednesday from 8:00 to 8:59 a.m. had the most records (146), followed by Wednesday from 5:00 to 5:59 p.m. (125). On Fridays and Saturdays, some of the highest hourly counts occurred in the evening.
+Each tile combines records from the same day of the week and hour across the study period. Counts were generally low in the early morning, and all five of the busiest slots fell on Wednesdays. Wednesday from 8:00 to 8:59 a.m. had the most records (146), followed by Wednesday from 5:00 to 5:59 p.m. (125). On Fridays and Saturdays, some of the highest hourly counts occurred in the evening. Wednesday also had the most records overall, though only slightly more than Tuesday and Thursday, and weekends had the fewest.
 
 ## Q4. Arrest and Citation Rates
 
