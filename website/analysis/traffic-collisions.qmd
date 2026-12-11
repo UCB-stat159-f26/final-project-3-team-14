@@ -155,7 +155,7 @@ when using minimum sample sizes of three and five collisions.
 A more positive correlation appears at a threshold of ten,
 although only 19 locations remain.
 
-::: {.callout-note}
+::: {.callout-note .collision-question appearance="simple" icon=false}
 ## Key Finding
 
 Collision hotspots do not necessarily have the highest injury
@@ -286,7 +286,7 @@ These results suggest that the relationship between collision
 frequency and injury proportion depends on the temporal
 aggregation scale and the selection of temporal groups.
 
-::: {.callout-note}
+::: {.callout-note .collision-question appearance="simple" icon=false}
 ## Key Finding
 
 Periods with more reported collisions tend to have higher

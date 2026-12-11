@@ -89,11 +89,14 @@ h3 {
 .finding-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
+  grid-auto-rows: 1fr;
 }
 
 .finding-item {
   border: 1px solid #dce3e9;
   border-top: 3px solid var(--cross-dataset);
+  display: flex;
+  flex-direction: column;
   padding: 1.2rem 1.25rem;
 }
 
@@ -120,6 +123,7 @@ h3 {
 
 .finding-image {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   aspect-ratio: 8 / 5;
@@ -138,6 +142,10 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.finding-item > p:last-child {
+  margin-bottom: 0;
 }
 
 .team-grid {
@@ -214,4 +222,39 @@ h3 {
   .team-grid {
     grid-template-columns: 1fr;
   }
+
+  .finding-grid {
+    grid-auto-rows: auto;
+  }
+
+  .finding-image {
+    flex: none;
+  }
+}
+
+/* Author contributions and personal reflections */
+
+.contribution-card,
+.reflection-card {
+  margin-bottom: 1.25rem;
+}
+
+.contribution-card.calls-member,
+.reflection-card.calls-member {
+  border-top-color: var(--calls);
+}
+
+.contribution-card.stops-member,
+.reflection-card.stops-member {
+  border-top-color: var(--stops);
+}
+
+.contribution-card.collisions-member,
+.reflection-card.collisions-member {
+  border-top-color: var(--collisions);
+}
+
+.contribution-card.cross-dataset-member,
+.reflection-card.cross-dataset-member {
+  border-top-color: var(--cross-dataset);
 }
