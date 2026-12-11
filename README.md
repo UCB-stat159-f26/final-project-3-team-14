@@ -2,10 +2,15 @@
 
 *Patterns and Relationships in Calls for Service, Police Stops, and Traffic Collisions*
 
+## [Explore the Project Website →](https://ucb-stat159-f26.github.io/final-project-3-team-14/)
+
+View all seven research questions, visualizations, statistical findings, and team contributions on our project website.
+
 [![Tests](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml/badge.svg)](https://github.com/UCB-stat159-f26/final-project-3-team-14/actions/workflows/tests.yml) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-3-team-14/main) [![Website](https://img.shields.io/badge/Website-GitHub%20Pages-8250DF?logo=githubpages&logoColor=white)](https://ucb-stat159-f26.github.io/final-project-3-team-14/)
 
 **Authors:** Yushi Han, Chengjing Yang, Zhecen Zhou, and Joshua Ren<br>
 **Affiliation:** University of California, Berkeley<br>
+**Course:** STAT 159/259 — Reproducible and Collaborative Statistical Data Science<br>
 **Project Start Date:** November 17, 2026
 
 ## Overview
@@ -45,6 +50,22 @@ traffic collisions, and the relationships among these datasets:
    public-initiated calls for service, and traffic collisions compare across
    Berkeley?
 
+## Key Findings
+
+| Research Question | Main Finding |
+| :--- | :--- |
+| **Q1. Call Volume and Priority** | Higher daily call volume is associated with a lower share of high-priority incidents (Pearson r = −0.348). |
+| **Q2. Call Outcomes** | Recorded dispositions vary across incident types and priority levels. |
+| **Q3. Stop Activity** | All five of the busiest day–hour slots occur on Wednesdays. |
+| **Q4. Arrest and Citation Rates** | Stop volume is more strongly associated with citation rates (ρ = 0.538) than arrest rates (ρ = 0.187). |
+| **Q5. Collision Hotspots** | Collision hotspots do not necessarily have the highest injury proportions (ρ = −0.0416). |
+| **Q6. Temporal Collision Patterns** | The relationship between collision frequency and injury proportion depends on temporal aggregation. |
+| **Q7. Cross-dataset Analysis** | Calls, stops, and collisions show strong spatial alignment, with ZIP 94704 having the largest event share in all three datasets. |
+
+For detailed methodology, visualizations, and interpretations, see:
+
+- [Project Website](https://ucb-stat159-f26.github.io/final-project-3-team-14/)
+- [Main Narrative](notebooks/08_main-narrative.ipynb)
 
 ## Repository Structure
 
@@ -61,7 +82,7 @@ final-project-3-team-14/
 ├── notebooks/                # Numbered notebooks for data acquisition, Q1–Q7, and narrative
 ├── outputs/                  # Generated collision and cross-dataset figures
 ├── scripts/                  # Download, dataset-specific, and cross-dataset functions
-├── tests/                    # Tests for reusable Python functions
+├── tests/                    # Tests for reusable analysis functions
 ├── website/
 │   ├── analysis/             # Dataset and cross-dataset analysis pages
 │   ├── _overview.qmd         # Website landing page
@@ -80,6 +101,8 @@ final-project-3-team-14/
 
 ## Reproducibility
 
+The project uses both Python and R within a shared Conda environment.
+
 Create or update the Conda environment from the project root:
 
 ```bash
@@ -93,7 +116,7 @@ Run all notebooks:
 make all
 ```
 
-`make all` executes the complete analysis pipeline, proceeding through the notebooks in order.
+`make all` executes the complete analysis pipeline, proceeding through the notebooks in order. Each notebook is executed independently using its own Python or R kernel.
 
 Alternatively, use the Binder badge above to launch an interactive Jupyter
 environment from the `main` branch. The first launch may take a few minutes
@@ -110,11 +133,14 @@ GitHub Actions automatically renders and deploys the website whenever updates re
 
 ## Testing
 
-Reusable Python code is tested with `pytest`. With the project environment activated, run the following command from the repository root:
+Reusable Python code is tested with `pytest`, and R functions are tested using a dedicated R test script. With the project environment activated, run the following command from the repository root:
 
 ```bash
 python -m pytest
+Rscript tests/test_stop_analysis.R
 ```
+
+GitHub Actions automatically runs both Python and R tests on pushes and pull requests.
 
 ## Collaboration
 
@@ -126,7 +152,7 @@ are documented in the [Contributions and Reflections notebook](notebooks/09_cont
 
 Different components of this project are subject to different licenses:
 
-- **Code:** Python scripts and code cells in the notebooks are released
+- **Code:** Python and R scripts and code cells in the notebooks are released
   under the [MIT License](LICENSE).
 - **Data:** The original BPD datasets are subject to the data provider's
   applicable terms.
