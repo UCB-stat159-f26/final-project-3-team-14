@@ -49,7 +49,7 @@ Do periods with more discretionary police stops also have higher arrest and cita
 
 ### Comparing Stop Volume and Outcome Rates
 
-Each point represents one day–hour slot pooled across the study period. The horizontal axis counts all discretionary stop records in the slot. Each rate uses the number of records with a reported outcome as its denominator.
+Each point represents one day–hour slot pooled across the study period. The horizontal axis counts all discretionary stop records in the slot. Each rate uses the number of records with a reported outcome as its denominator. The blue lines show smoothed trends.
 
 ![Arrest rate by discretionary stop volume.](../../outputs/discretionary_stop_arrest_rate.png)
 
@@ -57,4 +57,4 @@ Each point represents one day–hour slot pooled across the study period. The ho
 
 ### Findings
 
-The rightmost point in both plots is Wednesday from 8:00 to 8:59 a.m. This slot had 146 stop records, a citation rate of about 84%, and an arrest rate below 1%. Across all slots, the citation plot shows a clearer upward pattern as stop volume increases (ρ = 0.538). Arrest rates vary widely even among slots with similar stop counts, and their association with volume is weaker (ρ = 0.187). In this dataset, busier periods tended to have higher citation rates, with a much weaker tendency for arrest rates.
+The rightmost point in both plots is Wednesday from 8:00 to 8:59 a.m. This slot had 146 stop records, a citation rate of about 84%, and an arrest rate below 1%. Across all slots, the citation plot shows a clearer upward pattern as stop volume increases (ρ = 0.538). Arrest rates vary widely even among slots with similar stop counts, and their association with volume is weaker (ρ = 0.187). In this dataset, busier periods tended to have higher citation rates, with a much weaker tendency for arrest rates. These are descriptive patterns, not causal effects.
