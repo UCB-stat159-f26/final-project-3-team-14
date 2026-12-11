@@ -15,7 +15,11 @@ NOTEBOOKS = \
     notebooks/09_contributions-and-reflections.ipynb
 
 all:
-	jupyter nbconvert --to notebook --execute --inplace $(NOTEBOOKS)
+	@set -e; \
+	for notebook in $(NOTEBOOKS); do \
+		echo "Executing $$notebook"; \
+		jupyter nbconvert --to notebook --execute --inplace "$$notebook"; \
+	done
 
 env:
 	conda env update -n $(ENV_NAME) -f environment.yml || conda env create -f environment.yml
