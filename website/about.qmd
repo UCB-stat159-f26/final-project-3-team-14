@@ -61,24 +61,123 @@ discretionary stops, and traffic collisions.
 
 The complete record is available in the [Contributions and Reflections notebook](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/09_contributions-and-reflections.ipynb).
 
+::: {.contribution-card .calls-member}
+### Yushi Han
+
+- **Data preparation and exploration:** Used the team’s shared preprocessing workflow to prepare Berkeley calls-for-service records and inspect date coverage, priority codes, and disposition labels.
+- **Call volume and priority (Q1):** Calculated daily call totals and the share of classifiable calls assigned high priority. Created a scatterplot and checked whether excluding the first and last dates changed the correlation.
+- **Call outcomes (Q2):** Compared recorded disposition rates across call types and priority groups. Accounted for incidents with multiple labels, displayed group sizes alongside the heatmap, and shaded groups with fewer than 100 incidents.
+- **Website and main narrative:** Saved the figures and summary tables for both analyses, completed the Calls for Service webpage, and added the Q1 and Q2 findings to the main narrative.
+:::
+
+::: {.contribution-card .stops-member}
+### Chengjing Yang
+
+- **Proposal revision:** Helped revise the project proposal by narrowing an overly broad set of questions into a smaller, more focused set of research questions.
+- **Temporal analysis of discretionary stops (Q3):** Filtered discretionary stops (`CallForService` = `N`), grouped them into 168 day-of-week × hour-of-day slots, built a heatmap of stop counts, and identified the busiest time slots.
+- **Stop volume vs. outcomes (Q4):** Calculated arrest and citation rates for each time slot and used Spearman's rank correlation to test whether busier periods also had higher arrest and citation rates.
+- **Main narrative:** Wrote the Q3 and Q4 sections of the main narrative.
+- **Project website:** Wrote the Q3 and Q4 sections of the project website.
+:::
+
+::: {.contribution-card .collisions-member}
+### Zhecen Zhou
+
+- **Traffic collision analysis (Q5–Q6):** Completed the spatial
+  and temporal analyses of collision frequency and injury
+  proportions, including data preparation, statistical analysis,
+  confidence intervals, and robustness checks.
+- **Reusable functions and testing:** Developed three reusable
+  collision analysis functions and their corresponding unit tests.
+  Contributed to debugging the testing workflow and verifying
+  the reproducibility of the analysis.
+- **Data visualization:** Created six figures covering collision
+  hotspots, injury proportions, spatial distributions, and
+  temporal patterns. Saved intermediate results as processed
+  datasets for subsequent use.
+- **Website development:** Completed the Traffic Collisions
+  webpage and refined its presentation to maintain consistency
+  with the shared website design.
+- **Main narrative:** Completed the Q5 and Q6 sections, including
+  methodology, figures, statistical findings, and interpretations.
+:::
+
 ::: {.contribution-card .cross-dataset-member}
 ### Joshua Ren
 
-- **Project infrastructure:** Set up the README, Conda environment, Makefile,
-  automated testing workflow, Binder access, Quarto website framework, and
-  GitHub Pages deployment.
+- **Project documentation, environment, and automation:** Set up the README,
+  Conda environment, Makefile, automated testing workflow, and Binder access.
 - **Data acquisition and exploration:** Built the data acquisition workflow
   and conducted the initial exploratory data analysis.
-- **Cross-dataset analysis (Q7):** Completed the data processing, statistical
-  analysis, visualizations, and website page for the spatial comparison of
-  calls for service, discretionary stops, and traffic collisions.
+- **Reusable functions and testing:** Developed reusable calls-for-service and
+  stop preparation functions, along with ZIP assignment and ZIP-level summary
+  functions for Q7. Added unit tests for these shared functions.
+- **Cross-dataset analysis and visualization (Q7):** Completed the data
+  processing, common study period definition, spatial assignment, statistical
+  comparisons, ZIP choropleth maps, ternary concentration profiles, and
+  pairwise rank-alignment charts. Saved the analysis-ready datasets used to
+  produce the figures.
+- **Website framework and deployment:** Built the Quarto website framework and
+  shared styling, then configured automated GitHub Pages deployment.
+- **Cross-dataset webpage:** Developed the Q7 webpage, including the research
+  narrative, definitions, figure explanations, conclusions, and limitations.
 - **Main narrative:** Drafted the main narrative structure and completed its
   Q7 section.
 :::
 
 ## Personal Reflections
 
-::: {.reflection-card}
+::: {.reflection-card .calls-member}
+### Yushi Han
+
+In Q1, the value “Level” made me reconsider what counted as missing. The priority column had no blank entries after trimming whitespace, yet 9,585 records contained “Level” without a specific code. That distinction mattered because I used all preprocessed incidents to measure daily call volume and only incidents with classifiable priorities to calculate the high-priority share. I also checked the last date in the snapshot, which had just 10 recorded incidents. Excluding the first and last dates changed the correlation from −0.348 to −0.337, so the negative association held in that check.
+
+In Q2, the welfare-check comparison showed me how much a denominator can matter in a visualization. There were 17,405 high-priority welfare checks and 11 in the lower-priority group. In the smaller group, a single incident changes a disposition rate by about nine percentage points. I kept those rates in the exported table and shaded small groups in the heatmap. If I did the project again, I would inspect the category labels and group sizes before deciding which comparisons to emphasize.
+:::
+
+::: {.reflection-card .stops-member}
+### Chengjing Yang
+
+Revising the proposal turned out to be one of the most valuable parts of the project for me. Our original questions were too scattered, and narrowing them made it much easier to decide what data we needed and how to present each analysis. In my own section, I assumed that comparing stop volume with outcome rates would be straightforward, but defining the rates took careful decisions. I had to choose a denominator, decide how to treat records with no reported outcome, and let a single record count toward both the arrest rate and the citation rate when it involved both outcomes.
+
+The scatterplots also taught me to ask what a pattern actually represents. The curved bands in the arrest-rate plot, and the many zero rates among slots with few stops, come from small denominators, not from real differences between time slots. Rates built on small counts can look much more variable than they really are. If I started the project again, I would check how stable the rates are in low-volume slots earlier. I would also test whether striking patterns are driven by a handful of specific dates, such as Wednesday holding all five of the busiest slots.
+:::
+
+::: {.reflection-card .collisions-member}
+### Zhecen Zhou
+
+When I started the collision analysis, I expected locations with
+more reported collisions to also have higher injury proportions.
+However, the results from Q5 showed that these two measures were
+not necessarily related. Q6 also surprised me because the
+relationship changed considerably depending on how I grouped
+the data by time. This made me realize that seemingly simple
+statistical questions can produce different answers depending
+on the level of aggregation.
+
+One of the more challenging parts was dealing with small sample
+sizes and injury classifications. Some locations had an observed
+injury proportion of 100%, but only a few recorded collisions.
+I learned that reporting a proportion without its sample size
+and uncertainty can be misleading. Using Wilson confidence
+intervals and testing different sample size thresholds helped
+me develop a more careful interpretation of the results.
+
+This project also changed how I approach coding and collaboration.
+In previous projects, I mainly focused on getting my analysis to
+work. Here, I had to consider whether someone else could reproduce
+my results, understand my code, and use my outputs without
+rerunning the entire analysis. Writing reusable functions, adding
+unit tests, resolving merge conflicts, and building the website
+gave me practical experience beyond statistical analysis itself.
+
+If I were to start this project again, I would establish data
+definitions, function interfaces, and output naming conventions
+earlier. This would reduce unnecessary revisions and make the
+final integration more efficient.
+:::
+
+::: {.reflection-card .cross-dataset-member}
 ### Joshua Ren
 
 One of the main challenges I faced in Q7 was comparing three datasets with different time coverage, spatial information, and recording methods. I initially thought that comparing their spatial distributions would be relatively straightforward, but preparing the data turned out to be more challenging than the analysis itself. Defining a common study period, handling different ZIP assignment methods, and normalizing event counts made me realize how much the interpretation of results depends on decisions made during data preparation. I also spent considerable time refining the ternary plot and rank-alignment charts. Through this process, I learned that a statistically meaningful visualization is not necessarily an easy one to understand.

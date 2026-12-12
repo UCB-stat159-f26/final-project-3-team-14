@@ -228,3 +228,11 @@ references/
 /website/_site/
 
 **/*.quarto_ipynb
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+
+# RStudio
+.Rproj.user/

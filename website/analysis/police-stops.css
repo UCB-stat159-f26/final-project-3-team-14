@@ -1,0 +1,68 @@
+.stops-meta {
+  margin: -0.35rem 0 1.35rem;
+  color: #5d6873;
+  font-size: 0.95rem;
+}
+
+.stops-question {
+  margin: 1.25rem 0 2rem;
+  border: 1px solid #dce3e9;
+  border-left: 4px solid var(--stops) !important;
+  background: var(--secondary-background);
+}
+
+.stops-question .callout-title-container {
+  color: var(--body-text);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.stops-question .callout-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.stops-question .callout-body p:last-child {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.stops-figure {
+  max-width: 56rem;
+  margin: 1.5rem auto 2rem;
+}
+
+.stops-figure .quarto-figure {
+  margin-bottom: 0;
+}
+
+.stops-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stops-figure figcaption {
+  margin: 0.75rem auto 0;
+  color: #5d6873;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.stops-end-links {
+  margin-top: 2.5rem;
+  border-top: 1px solid #dce3e9;
+  padding-top: 1.25rem;
+}
+
+.stops-end-links > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .stops-figure {
+    margin: 1.2rem 0 1.6rem;
+  }
+}

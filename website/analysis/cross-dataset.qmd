@@ -10,7 +10,7 @@ format:
 
 ::: {.q7-meta}
 <div>**Author:** Joshua Ren</div>
-<div>**Analysis date:** December 4, 2026</div>
+<div>**Study period:** January 1, 2024 – December 31, 2025</div>
 <div>**Analysis notebook:** [View on GitHub](https://github.com/UCB-stat159-f26/final-project-3-team-14/blob/main/notebooks/07_cross-dataset-spatial-comparison.ipynb)</div>
 :::
 

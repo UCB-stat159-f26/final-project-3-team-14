@@ -18,3 +18,8 @@ dependencies:
   - pytest
   - make
   - quarto
+  - r-base
+  - r-irkernel
+  - r-dplyr
+  - r-tidyr
+  - r-ggplot2

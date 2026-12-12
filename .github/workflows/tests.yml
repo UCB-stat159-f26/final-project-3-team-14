@@ -18,3 +18,4 @@ jobs:
           activate-environment: stat159-final-project-3
           environment-file: environment.yml
       - run: python -m pytest
+      - run: Rscript tests/test_stop_analysis.R

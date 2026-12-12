@@ -19,15 +19,22 @@ def download_data(url, filename):
     """
     Download a data file unless a local copy already exists.
 
-    Parameters:
-    url : Public URL for the data file.
-    filename : Local path where the data file will be saved.
+    Parameters
+    ----------
+    url : str
+        Public URL of the data file.
+    filename : str or pathlib.Path
+        Local path where the file will be saved.
 
-    Returns:
-    The local filename.
+    Returns
+    -------
+    str or pathlib.Path
+        Path to the existing or downloaded file.
 
-    Raises:
-    ValueError: If the data file cannot be retrieved from the URL.
+    Raises
+    ------
+    ValueError
+        If the data file cannot be retrieved.
     """
     if os.path.exists(filename):
         print(f"Skipped existing {filename}")
@@ -51,6 +58,18 @@ def download_data(url, filename):
 def _request_geojson(url, params):
     """
     Request GeoJSON from a Census TIGERweb layer.
+
+    Parameters
+    ----------
+    url : str
+        URL of the TIGERweb query endpoint.
+    params : dict
+        Query parameters for the request.
+
+    Returns
+    -------
+    gpd.GeoDataFrame
+        Geographic features in EPSG:4326.
     """
     response = requests.get(url, params=params, timeout=30)
     if response.status_code != 200:
