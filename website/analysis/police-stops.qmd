@@ -69,7 +69,7 @@ We use Berkeley Police Department stop records. For Q3 and Q4, we define discret
 ![Discretionary stop records by day of week and hour of day. Lighter tiles indicate higher counts.](../../outputs/discretionary_stop_heatmap.png){#fig-q3-stop-heatmap .lightbox}
 :::
 
-Each tile combines records from the same day of the week and hour across the study period. Counts were generally low in the early morning, and all five of the busiest slots fell on Wednesdays. Wednesday from 8:00 to 8:59 a.m. had the most records (146), followed by Wednesday from 5:00 to 5:59 p.m. (125). On Fridays and Saturdays, some of the highest hourly counts occurred in the evening.
+Each tile combines records from the same day of the week and hour across the study period. Counts were generally low in the early morning, and all five of the busiest slots fell on Wednesdays. Wednesday from 8:00 to 8:59 a.m. had the most records (146), followed by Wednesday from 5:00 to 5:59 p.m. (125). On Fridays and Saturdays, some of the highest hourly counts occurred in the evening. Wednesday also had the most records overall, though only slightly more than Tuesday and Thursday, and weekends had the fewest.
 
 ## Q4. Arrest and Citation Rates
 
@@ -81,7 +81,7 @@ Do periods with more discretionary police stops also have higher arrest and cita
 
 ### Comparing Stop Volume and Outcome Rates
 
-Each point represents one day–hour slot pooled across the study period. The horizontal axis counts all discretionary stop records in the slot. Each rate uses the number of records with a reported outcome as its denominator.
+Each point represents one day–hour slot pooled across the study period. The horizontal axis counts all discretionary stop records in the slot. Each rate uses the number of records with a reported outcome as its denominator. The blue lines show smoothed trends.
 
 ::: {.stops-figure}
 ![Arrest rate by discretionary stop volume.](../../outputs/discretionary_stop_arrest_rate.png){#fig-q4-arrest-rate .lightbox}
@@ -93,7 +93,7 @@ Each point represents one day–hour slot pooled across the study period. The ho
 
 ### Findings
 
-The rightmost point in both plots is Wednesday from 8:00 to 8:59 a.m. This slot had 146 stop records, a citation rate of about 84%, and an arrest rate below 1%. Across all slots, the citation plot shows a clearer upward pattern as stop volume increases (ρ = 0.538). Arrest rates vary widely even among slots with similar stop counts, and their association with volume is weaker (ρ = 0.187). In this dataset, busier periods tended to have higher citation rates, with a much weaker tendency for arrest rates.
+The rightmost point in both plots is Wednesday from 8:00 to 8:59 a.m. This slot had 146 stop records, a citation rate of about 84%, and an arrest rate below 1%. Across all slots, the citation plot shows a clearer upward pattern as stop volume increases (ρ = 0.538). Arrest rates vary widely even among slots with similar stop counts, and their association with volume is weaker (ρ = 0.187). In this dataset, busier periods tended to have higher citation rates, with a much weaker tendency for arrest rates. These are descriptive patterns, not causal effects.
 
 ::: {.callout-note .stops-question appearance="simple" icon=false title="Key findings"}
 - **Q3.** Discretionary stop activity varied across hours and days of the week, with all five of the busiest day–hour slots occurring on Wednesdays.

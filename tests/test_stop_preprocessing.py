@@ -4,7 +4,7 @@ Tests for police stop data preparation.
 
 import pandas as pd
 
-from scripts.stop_analysis import prepare_stop_data
+from scripts.stop_preprocessing import prepare_stop_data
 
 
 def test_prepare_stop_data_filters_and_deduplicates_stops():
